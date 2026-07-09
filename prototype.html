@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plastic Challenge — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ws-logo:        #255c4d;
+      --bg-blue:        #E8F4F8;
+      --bg-green:       #E7F2EE;
+      --primary:        #2F6B57;
+      --light-green:    #3F8A70;
+      --neutral-light:  #F7F9FA;
+      --white:          #ffffff;
+      --text-dark:      #1a2e28;
+      --text-mid:       #3d5a52;
+      --text-soft:      #6b8f84;
+      --border:         rgba(47,107,87,0.15);
+      --shadow:         0 4px 24px rgba(37,92,77,0.10);
+      --shadow-lg:      0 12px 48px rgba(37,92,77,0.14);
+
+      /* Category palette */
+      --cat-bins:       #255c4d;
+      --cat-gloves:     #3F8A70;
+      --cat-pipettes:   #5BA893;
+      --cat-tubes:      #82C4AF;
+      --cat-culture:    #B2DECE;
+
+      --step-active:    var(--primary);
+      --step-done:      var(--light-green);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-green);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Layout Shell ──────────────────────────────────────────── */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── Header ────────────────────────────────────────────────── */
+    .app-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(37,92,77,0.06);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--ws-logo);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mark svg { color: white; }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ws-logo);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-soft);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header-counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .counter-dot {
+      width: 6px; height: 6px;
+      background: var(--light-green);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ─── Progress Stepper ──────────────────────────────────────── */
+    .stepper-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+    }
+
+    .stepper {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      height: 56px;
+      gap: 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: calc(100% - 130px);
+      height: 2px;
+      background: var(--border);
+      transition: background 0.4s ease;
+    }
+
+    .step-item.done:not(:last-child)::after {
+      background: var(--step-done);
+    }
+
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      background: var(--white);
+    }
+
+    .step-item.active .step-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .step-item.done .step-num {
+      background: var(--light-green);
+      border-color: var(--light-green);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .step-item.active .step-label { color: var(--primary); }
+    .step-item.done .step-label { color: var(--light-green); }
+
+    /* ─── Main Content ──────────────────────────────────────────── */
+    .main {
+      flex: 1;
+      padding: 40px 32px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .step-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .step-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Section Heading ───────────────────────────────────────── */
+    .step-heading {
+      margin-bottom: 32px;
+    }
+
+    .step-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--light-green);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .step-subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-mid);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    /* ─── Insight Banner ────────────────────────────────────────── */
+    .insight-banner {
+      background: linear-gradient(135deg, rgba(47,107,87,0.08) 0%, rgba(63,138,112,0.06) 100%);
+      border: 1px solid rgba(47,107,87,0.15);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .insight-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ─── Step 1: Category Cards ────────────────────────────────── */
+    .layout-split {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .category-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      border-radius: 14px 0 0 14px;
+      background: var(--cat-color, var(--primary));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cat-card.on::before { opacity: 1; }
+
+    .cat-card.on {
+      border-color: var(--cat-color, var(--primary));
+      background: rgba(231,242,238,0.6);
+      box-shadow: 0 2px 12px rgba(47,107,87,0.08);
+    }
+
+    .cat-card:hover:not(.on) {
+      border-color: rgba(47,107,87,0.3);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .cat-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: rgba(231,242,238,0.8);
+      flex-shrink: 0;
+    }
+
+    .cat-info { flex: 1; }
+
+    .cat-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .cat-detail {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-soft);
+    }
+
+    .cat-share {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+
+    .cat-toggle {
+      width: 44px; height: 24px;
+      border-radius: 12px;
+      background: #d0dbd8;
+      position: relative;
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .cat-toggle::after {
+      content: '';
+      position: absolute;
+      left: 3px; top: 3px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: white;
+      transition: transform 0.25s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .cat-card.on .cat-toggle {
+      background: var(--cat-color, var(--primary));
+    }
+
+    .cat-card.on .cat-toggle::after {
+      transform: translateX(20px);
+    }
+
+    /* ─── Donut Chart ───────────────────────────────────────────── */
+    .donut-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 130px;
+    }
+
+    .donut-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .donut-svg-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .donut-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .donut-center-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s ease;
+    }
+
+    .legend-row.off { opacity: 0.3; }
+
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    .legend-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* ─── Step 2: Actions ───────────────────────────────────────── */
+    .actions-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .action-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .action-card-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .action-cat-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .action-cat-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      flex: 1;
+    }
+
+    .action-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .tag-replace { background: rgba(37,92,77,0.10); color: var(--ws-logo); }
+    .tag-reduce  { background: rgba(63,138,112,0.12); color: var(--light-green); }
+
+    .action-card-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .action-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+
+    .action-value-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(47,107,87,0.08);
+      padding: 2px 10px;
+      border-radius: 20px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* Preset buttons */
+    .preset-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--light-green);
+      color: var(--primary);
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Range slider */
+    .styled-range {
+      width: 100%;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(
+        to right,
+        var(--primary) 0%,
+        var(--primary) var(--progress, 50%),
+        #d5e5e0 var(--progress, 50%),
+        #d5e5e0 100%
+      );
+      border-radius: 4px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .styled-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(47,107,87,0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .styled-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    /* Before vs After mini-donut in step 2 */
+    .compare-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 130px;
+    }
+
+    .compare-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .compare-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compare-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .compare-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .compare-bar-track {
+      height: 10px;
+      background: #eef3f1;
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .compare-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .compare-bar-after {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      border-radius: 5px;
+      opacity: 0.5;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .compare-totals {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compare-stat {
+      text-align: center;
+    }
+
+    .compare-stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .compare-stat-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    /* ─── Step 3: Impact ────────────────────────────────────────── */
+    .impact-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .impact-heroes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(47,107,87,0.05);
+    }
+
+    .hero-card.primary-card {
+      background: var(--ws-logo);
+      color: white;
+    }
+
+    .hero-card.primary-card::before {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero-num {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--light-green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-card.primary-card .hero-num {
+      background: linear-gradient(135deg, #a8e6cc 0%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-unit {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 4px;
+    }
+
+    .hero-card.primary-card .hero-unit { color: rgba(255,255,255,0.75); }
+
+    .hero-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-soft);
+    }
+
+    .hero-card.primary-card .hero-desc { color: rgba(255,255,255,0.55); }
+
+    /* Milestone badge */
+    .milestone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #e7f2ee 0%, #d1ece4 100%);
+      border: 1px solid rgba(47,107,87,0.25);
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .milestone-badge.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .milestone-star { font-size: 18px; }
+
+    /* Benchmark line */
+    .benchmark-block {
+      width: 100%;
+      max-width: 600px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .benchmark-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .benchmark-track {
+      height: 20px;
+      background: #eef3f1;
+      border-radius: 10px;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 10px;
+    }
+
+    .benchmark-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--ws-logo) 0%, var(--light-green) 100%);
+      transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .benchmark-avg-line {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 2px;
+      background: var(--text-soft);
+      border-radius: 1px;
+    }
+
+    .benchmark-avg-line::after {
+      content: attr(data-label);
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .benchmark-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    /* Category breakdown in step 3 */
+    .breakdown-table {
+      width: 100%;
+      max-width: 600px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .breakdown-header {
+      display: grid;
+      grid-template-columns: 1fr 80px 80px 70px;
+      padding: 12px 20px;
+      background: rgba(231,242,238,0.8);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1fr 80px 80px 70px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(231,242,238,0.8);
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+    .breakdown-row:hover { background: rgba(231,242,238,0.4); }
+
+    .br-cat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .br-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .br-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-align: right;
+    }
+
+    .br-change {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--light-green);
+      text-align: right;
+    }
+
+    /* Share / CTA */
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--ws-logo);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(37,92,77,0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,92,77,0.30);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: rgba(47,107,87,0.05);
+    }
+
+    /* ─── Navigation Footer ─────────────────────────────────────── */
+    .nav-footer {
+      padding: 24px 32px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-next {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(47,107,87,0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-next:hover {
+      background: var(--ws-logo);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(47,107,87,0.32);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-back {
+      background: transparent;
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ─── Confetti celebration ──────────────────────────────────── */
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confetti-fall 2s ease-in forwards;
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── Social proof counter anim ─────────────────────────────── */
+    @keyframes count-up {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .layout-split, .actions-layout {
+        grid-template-columns: 1fr;
+      }
+      .donut-panel, .compare-panel {
+        position: static;
+        order: -1;
+      }
+      .impact-heroes { grid-template-columns: 1fr 1fr; }
+      .app-header { padding: 0 16px; }
+      .main { padding: 24px 16px; }
+      .step-label { display: none; }
+      .stepper-wrap { padding: 0 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .impact-heroes { grid-template-columns: 1fr; }
+      .hero-num { font-size: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-shell" id="app">
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">WoodSafe × FrostGreen</div>
+        <div class="brand-sub">Plastic Challenge Tool</div>
+      </div>
+    </div>
+    <div class="header-counter">
+      <div class="counter-dot"></div>
+      <span><strong id="social-counter">1,247</strong> labs have calculated their impact</span>
+    </div>
+  </header>
+
+  <!-- ── Stepper ── -->
+  <div class="stepper-wrap">
+    <div class="stepper">
+      <div class="step-item active" id="step-indicator-1">
+        <div class="step-num">1</div>
+        <div class="step-label">Your Lab Today</div>
+      </div>
+      <div class="step-item" id="step-indicator-2">
+        <div class="step-num">2</div>
+        <div class="step-label">Your Actions</div>
+      </div>
+      <div class="step-item" id="step-indicator-3">
+        <div class="step-num">3</div>
+        <div class="step-label">Your Impact</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main ── -->
+  <div class="main">
+
+    <!-- ════════════ STEP 1 ════════════ -->
+    <div class="step-panel active" id="panel-1">
+
+      <div class="step-heading">
+        <div class="step-eyebrow">Step 1 of 3</div>
+        <div class="step-title">What does your lab use?</div>
+        <div class="step-subtitle">Toggle the product categories your facility currently uses. We'll show you where your plastic footprint sits today.</div>
+      </div>
+
+      <div class="insight-banner">
+        <span class="insight-icon">💡</span>
+        In a typical lab, hazardous waste bins alone account for <strong>31%</strong> of all single-use plastic consumed annually.
+      </div>
+
+      <div class="layout-split">
+        <div class="category-grid" id="cat-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="donut-panel">
+          <div class="donut-title">Plastic Footprint Today</div>
+          <div class="donut-svg-wrap">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="62" fill="none" stroke="#eef3f1" stroke-width="18"/>
+              <g id="donut-segments"></g>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-center-val" id="donut-total">100</div>
+              <div class="donut-center-lbl">kg / yr</div>
+            </div>
+          </div>
+          <div class="donut-legend" id="donut-legend">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-1 -->
+
+    <!-- ════════════ STEP 2 ════════════ -->
+    <div class="step-panel" id="panel-2">
+
+      <div class="step-heading">
+        <div class="step-eyebrow">Step 2 of 3</div>
+        <div class="step-title">Choose your actions</div>
+        <div class="step-subtitle">For each product line, set how far you'll go. Switching bins to WoodSafe Bio80 or reducing glove weight are the two highest-leverage moves.</div>
+      </div>
+
+      <div class="insight-banner" id="step2-insight">
+        <span class="insight-icon">🎯</span>
+        Switching <strong>100%</strong> of fossil-plastic bins to WoodSafe Bio80 eliminates <strong>80%</strong> of plastic per bin switched — no change to your workflow needed.
+      </div>
+
+      <div class="actions-layout">
+        <div class="action-cards" id="action-cards">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="compare-panel">
+          <div class="compare-title">Before vs. After</div>
+          <div class="compare-bars" id="compare-bars">
+            <!-- Populated by JS -->
+          </div>
+          <div class="compare-totals">
+            <div class="compare-stat">
+              <div class="compare-stat-val" id="compare-before">100</div>
+              <div class="compare-stat-lbl">Before (kg)</div>
+            </div>
+            <div style="font-size:22px;color:var(--light-green);">→</div>
+            <div class="compare-stat">
+              <div class="compare-stat-val" id="compare-after" style="color:var(--light-green)">—</div>
+              <div class="compare-stat-lbl">After (kg)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-2 -->
+
+    <!-- ════════════ STEP 3 ════════════ -->
+    <div class="step-panel" id="panel-3">
+
+      <div class="step-heading" style="text-align:center;">
+        <div class="step-eyebrow">Your Impact</div>
+        <div class="step-title">Here's what your choices mean</div>
+      </div>
+
+      <div class="impact-layout">
+
+        <!-- Milestone badge -->
+        <div class="milestone-badge" id="milestone-badge">
+          <span class="milestone-star">🏆</span>
+          <span id="milestone-text">You're in the top 25% of labs taking action</span>
+        </div>
+
+        <!-- Hero stats -->
+        <div class="impact-heroes">
+          <div class="hero-card primary-card">
+            <div class="hero-num" id="impact-plastic">−0%</div>
+            <div class="hero-unit">Plastic Reduction</div>
+            <div class="hero-desc">less fossil-based plastic vs. today</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-num" id="impact-cost">−0%</div>
+            <div class="hero-unit">Cost Change</div>
+            <div class="hero-desc">estimated net impact on total spend</div>
+          </div>
+        </div>
+
+        <!-- Benchmark -->
+        <div class="benchmark-block">
+          <div class="benchmark-title">How you compare — Benchmark</div>
+          <div class="benchmark-track">
+            <div class="benchmark-fill" id="benchmark-fill" style="width:0%"></div>
+            <div class="benchmark-avg-line" id="benchmark-avg" data-label="Avg 18%" style="left:18%"></div>
+          </div>
+          <div class="benchmark-desc" id="benchmark-desc">
+            Labs taking similar actions typically achieve <strong>18–24%</strong> plastic reduction. You're on track.
+          </div>
+        </div>
+
+        <!-- Category breakdown -->
+        <div class="breakdown-table">
+          <div class="breakdown-header">
+            <span>Category</span>
+            <span style="text-align:right">Before</span>
+            <span style="text-align:right">After</span>
+            <span style="text-align:right">Saved</span>
+          </div>
+          <div id="breakdown-rows">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-row">
+          <button class="btn-primary" onclick="downloadSummary()">⬇ Download Impact Summary</button>
+          <button class="btn-outline" onclick="restartTool()">↩ Recalculate</button>
+        </div>
+
+      </div>
+
+    </div><!-- /panel-3 -->
+
+  </div><!-- /main -->
+
+  <!-- ── Nav Footer ── -->
+  <div class="nav-footer" id="nav-footer">
+    <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← Back</button>
+    <button class="btn-next" id="btn-next" onclick="goNext()">
+      <span id="btn-next-label">See Your Actions</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Confetti container -->
+  <div class="confetti-container" id="confetti"></div>
+
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   DATA — Derived from calculator.js baselines (reference only)
+   All values are the normalized 100 kg model proportions.
+═══════════════════════════════════════════════════════════ */
+const CATEGORIES = [
+  { key: 'bins',       label: 'Hazardous Waste Bins', icon: '🗑️', baseKg: 31.0, color: '#255c4d', detail: '50L / 25L / 12L / smaller',   ratio: 0.31, co2: 6 },
+  { key: 'gloves',     label: 'Gloves',               icon: '🧤', baseKg: 26.0, color: '#3F8A70', detail: 'Vinyl / latex / nitrile',      ratio: 0.26, co2: 8 },
+  { key: 'pipettes',   label: 'Pipette Tips',          icon: '🧪', baseKg: 20.0, color: '#5BA893', detail: 'Large / medium / small tips',  ratio: 0.20, co2: 7 },
+  { key: 'tubes',      label: 'Tubes',                 icon: '🔬', baseKg: 12.0, color: '#82C4AF', detail: 'Large & small tubes',          ratio: 0.12, co2: 7 },
+  { key: 'culture',    label: 'Cell Culture',          icon: '🦠', baseKg: 11.0, color: '#B2DECE', detail: 'Flasks, dishes, consumables',  ratio: 0.11, co2: 7 },
+];
+
+const INDUSTRY_AVG_REDUCTION = 18; // %
+
+/* ═══════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════ */
+const state = {
+  step: 1,
+  on: { bins: true, gloves: true, pipettes: true, tubes: true, culture: true },
+  actions: {
+    bins:     { woodsafe: 70 },   // % WoodSafe adoption
+    gloves:   { switch4g: 50 },   // % switch to 4g gloves (lighter)
+    pipettes: { biobased: 50 },
+    tubes:    { biobased: 50 },
+    culture:  { biobased: 30 },
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   CALCULATION ENGINE (inline — derived from calculator.js)
+═══════════════════════════════════════════════════════════ */
+function calcRemaining(key, baseKg) {
+  const a = state.actions;
+  if (!state.on[key]) return baseKg; // unchanged if OFF
+
+  if (key === 'bins') {
+    // WoodSafe Bio80 reduces 80% per bin switched
+    const ws = a.bins.woodsafe / 100;
+    return baseKg * (1 - ws * 0.80);
+  }
+  if (key === 'gloves') {
+    // Switch 6g → ~4g gloves: residual 0.333 (4/6)
+    const sw = a.gloves.switch4g / 100;
+    const r_replace = sw * (1 - 4/6);
+    return baseKg * (1 - r_replace);
+  }
+  if (key === 'pipettes') {
+    return baseKg * (1 - (a.pipettes.biobased / 100) * 1.0);
+  }
+  if (key === 'tubes') {
+    return baseKg * (1 - (a.tubes.biobased / 100) * 1.0);
+  }
+  if (key === 'culture') {
+    return baseKg * (1 - (a.culture.biobased / 100) * 1.0);
+  }
+  return baseKg;
+}
+
+function calcResults() {
+  let totalBase = 0, totalAfter = 0;
+  const details = {};
+
+  CATEGORIES.forEach(cat => {
+    const base  = state.on[cat.key] ? cat.baseKg : cat.baseKg; // always show base
+    const after = state.on[cat.key] ? calcRemaining(cat.key, cat.baseKg) : cat.baseKg;
+    totalBase  += base;
+    totalAfter += after;
+    details[cat.key] = { base, after, saved: base - after };
+  });
+
+  const reductionPct = totalBase > 0 ? ((totalBase - totalAfter) / totalBase) * 100 : 0;
+
+  // Cost: bins WoodSafe slightly costs more, gloves reduction saves
+  const binsCostDelta = state.on.bins
+    ? (-(state.actions.bins.woodsafe / 100) * 0.07)   // WoodSafe premium ~7%
+    + ((state.actions.bins.woodsafe / 100) * 0.80 * 0.05) // waste handling saving
+    : 0;
+  const glovesCostDelta = state.on.gloves
+    ? -((state.actions.gloves.switch4g / 100) * (1 - 4/6)) * 0.19 // cost proportional
+    : 0;
+  const costPct = (binsCostDelta + glovesCostDelta) * 100;
+
+  return { totalBase, totalAfter, reductionPct, costPct, details };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STEP 1 — Category Cards & Donut
+═══════════════════════════════════════════════════════════ */
+function renderStep1() {
+  const grid = document.getElementById('cat-grid');
+  grid.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    const on = state.on[cat.key];
+    const card = document.createElement('div');
+    card.className = `cat-card ${on ? 'on' : ''}`;
+    card.style.setProperty('--cat-color', cat.color);
+    card.dataset.key = cat.key;
+
+    const totalOn = CATEGORIES.reduce((s, c) => s + (state.on[c.key] ? c.baseKg : 0), 0);
+    const pct = totalOn > 0 ? Math.round((cat.baseKg / totalOn) * 100) : 0;
+
+    card.innerHTML = `
+      <div class="cat-icon">${cat.icon}</div>
+      <div class="cat-info">
+        <div class="cat-name">${cat.label}</div>
+        <div class="cat-detail">${cat.detail}</div>
+      </div>
+      <div class="cat-share">${cat.baseKg} kg</div>
+      <div class="cat-toggle"></div>
+    `;
+
+    card.addEventListener('click', () => {
+      state.on[cat.key] = !state.on[cat.key];
+      renderStep1();
+    });
+
+    grid.appendChild(card);
+  });
+
+  renderDonut();
+}
+
+function renderDonut() {
+  const r = 62, C = 2 * Math.PI * r;
+  const segs = document.getElementById('donut-segments');
+  const legend = document.getElementById('donut-legend');
+
+  const total = CATEGORIES.reduce((s, c) => s + (state.on[c.key] ? c.baseKg : 0), 0);
+  document.getElementById('donut-total').textContent = total.toFixed(0);
+
+  segs.innerHTML = '';
+  legend.innerHTML = '';
+
+  let cumOffset = 0;
+  CATEGORIES.forEach(cat => {
+    if (!state.on[cat.key]) {
+      const legendRow = document.createElement('div');
+      legendRow.className = 'legend-row off';
+      legendRow.innerHTML = `
+        <div class="legend-dot" style="background:${cat.color}; opacity:0.35;"></div>
+        <span class="legend-name">${cat.label}</span>
+        <span class="legend-pct" style="opacity:0.35">OFF</span>
+      `;
+      legend.appendChild(legendRow);
+      return;
+    }
+
+    const fraction = total > 0 ? cat.baseKg / total : 0;
+    const segLen = fraction * C;
+    const gap = segLen > 0 ? 4 : 0;
+    const visLen = Math.max(0, segLen - gap);
+
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', '80');
+    circle.setAttribute('cy', '80');
+    circle.setAttribute('r', String(r));
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', cat.color);
+    circle.setAttribute('stroke-width', '18');
+    circle.setAttribute('stroke-dasharray', `${visLen.toFixed(2)} ${(C - visLen).toFixed(2)}`);
+    circle.setAttribute('stroke-dashoffset', String(-cumOffset));
+    circle.style.transition = 'stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease';
+    segs.appendChild(circle);
+
+    cumOffset += segLen;
+
+    const pct = Math.round(fraction * 100);
+    const legendRow = document.createElement('div');
+    legendRow.className = 'legend-row';
+    legendRow.innerHTML = `
+      <div class="legend-dot" style="background:${cat.color}"></div>
+      <span class="legend-name">${cat.label}</span>
+      <span class="legend-pct">${pct}%</span>
+    `;
+    legend.appendChild(legendRow);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STEP 2 — Action Cards & Compare
+═══════════════════════════════════════════════════════════ */
+const ACTION_CONFIGS = {
+  bins: {
+    label: 'WoodSafe Bio80 Adoption',
+    tag: 'REPLACE',
+    tagClass: 'tag-replace',
+    description: 'What % of fossil-plastic bins do you switch to WoodSafe biocomposite?',
+    stateKey: 'woodsafe',
+    presets: [25, 50, 75, 100],
+    defaultVal: 70,
+    unit: '%'
+  },
+  gloves: {
+    label: 'Switch to 4g Gloves',
+    tag: 'REPLACE',
+    tagClass: 'tag-replace',
+    description: 'What % of your glove stock switches from 6g to 4g (lighter material)?',
+    stateKey: 'switch4g',
+    presets: [25, 50, 75, 100],
+    defaultVal: 50,
+    unit: '%'
+  },
+  pipettes: {
+    label: 'Biobased Pipette Tips',
+    tag: 'REPLACE',
+    tagClass: 'tag-replace',
+    description: 'What % of tips switch to biobased alternatives?',
+    stateKey: 'biobased',
+    presets: [25, 50, 75, 100],
+    defaultVal: 50,
+    unit: '%'
+  },
+  tubes: {
+    label: 'Biobased Tubes',
+    tag: 'REPLACE',
+    tagClass: 'tag-replace',
+    description: 'What % of tubes switch to biobased alternatives?',
+    stateKey: 'biobased',
+    presets: [25, 50, 75, 100],
+    defaultVal: 50,
+    unit: '%'
+  },
+  culture: {
+    label: 'Biobased Cell Culture Consumables',
+    tag: 'REPLACE',
+    tagClass: 'tag-replace',
+    description: 'What % of cell culture consumables switch to biobased alternatives?',
+    stateKey: 'biobased',
+    presets: [25, 50, 75, 100],
+    defaultVal: 30,
+    unit: '%'
+  }
+};
+
+function renderStep2() {
+  const container = document.getElementById('action-cards');
+  container.innerHTML = '';
+
+  const activeCats = CATEGORIES.filter(c => state.on[c.key]);
+
+  if (activeCats.length === 0) {
+    container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-soft);font-size:14px;">Go back and enable at least one product category.</div>`;
+    return;
+  }
+
+  activeCats.forEach(cat => {
+    const cfg = ACTION_CONFIGS[cat.key];
+    const currentVal = state.actions[cat.key][cfg.stateKey];
+
+    const card = document.createElement('div');
+    card.className = 'action-card';
+
+    const presetBtns = cfg.presets.map(p => {
+      const isActive = Math.abs(currentVal - p) < 1;
+      return `<button class="preset-btn ${isActive ? 'active' : ''}" 
+                data-cat="${cat.key}" data-val="${p}">${p}%</button>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="action-card-header">
+        <div class="action-cat-dot" style="background:${cat.color}"></div>
+        <div class="action-cat-name">${cat.label}</div>
+        <span class="action-tag ${cfg.tagClass}">${cfg.tag}</span>
+      </div>
+      <div class="action-card-body">
+        <div class="action-row">
+          <div class="action-label-row">
+            <span class="action-label">${cfg.label}</span>
+            <span class="action-value-badge" id="val-${cat.key}">${currentVal}${cfg.unit}</span>
+          </div>
+          <input type="range" class="styled-range" 
+            min="0" max="100" step="5"
+            value="${currentVal}"
+            style="--progress: ${currentVal}%"
+            data-cat="${cat.key}" data-state="${cfg.stateKey}"
+            id="slider-${cat.key}" />
+          <div class="preset-row">${presetBtns}</div>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  // Wire up sliders
+  container.querySelectorAll('.styled-range').forEach(slider => {
+    slider.addEventListener('input', function () {
+      const cat = this.dataset.cat;
+      const key = this.dataset.state;
+      const val = parseInt(this.value);
+      state.actions[cat][key] = val;
+      this.style.setProperty('--progress', `${val}%`);
+
+      const badge = document.getElementById(`val-${cat}`);
+      if (badge) badge.textContent = `${val}%`;
+
+      // Update preset button active state
+      const presetBtns = container.querySelectorAll(`.preset-btn[data-cat="${cat}"]`);
+      presetBtns.forEach(btn => {
+        btn.classList.toggle('active', Math.abs(parseInt(btn.dataset.val) - val) < 1);
+      });
+
+      renderCompare();
+    });
+  });
+
+  // Wire up preset buttons
+  container.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const cat = this.dataset.cat;
+      const val = parseInt(this.dataset.val);
+      const cfg = ACTION_CONFIGS[cat];
+      state.actions[cat][cfg.stateKey] = val;
+
+      const slider = document.getElementById(`slider-${cat}`);
+      if (slider) {
+        slider.value = val;
+        slider.style.setProperty('--progress', `${val}%`);
+      }
+
+      const badge = document.getElementById(`val-${cat}`);
+      if (badge) badge.textContent = `${val}%`;
+
+      const presetBtns = container.querySelectorAll(`.preset-btn[data-cat="${cat}"]`);
+      presetBtns.forEach(b => b.classList.toggle('active', b === this));
+
+      renderCompare();
+    });
+  });
+
+  renderCompare();
+}
+
+function renderCompare() {
+  const bars = document.getElementById('compare-bars');
+  bars.innerHTML = '';
+
+  const results = calcResults();
+
+  CATEGORIES.filter(c => state.on[c.key]).forEach(cat => {
+    const d = results.details[cat.key];
+    const maxKg = Math.max(...CATEGORIES.map(c => c.baseKg));
+    const beforePct = (d.base / maxKg) * 100;
+    const afterPct = (d.after / maxKg) * 100;
+
+    const row = document.createElement('div');
+    row.className = 'compare-bar-row';
+    row.innerHTML = `
+      <div class="compare-bar-label">
+        <span style="display:flex;align-items:center;gap:5px">
+          <span style="width:8px;height:8px;border-radius:50%;background:${cat.color};display:inline-block;flex-shrink:0"></span>
+          ${cat.label}
+        </span>
+        <span style="color:var(--light-green);font-weight:700">${d.saved > 0.05 ? '−' + d.saved.toFixed(1) + ' kg' : 'unchanged'}</span>
+      </div>
+      <div class="compare-bar-track">
+        <div class="compare-bar-fill" style="width:${beforePct.toFixed(1)}%;background:${cat.color};opacity:0.25"></div>
+        <div class="compare-bar-after" style="width:${afterPct.toFixed(1)}%;background:${cat.color};left:0;position:absolute;opacity:0.85"></div>
+      </div>
+    `;
+    bars.appendChild(row);
+  });
+
+  document.getElementById('compare-before').textContent = results.totalBase.toFixed(1);
+  document.getElementById('compare-after').textContent = results.totalAfter.toFixed(1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STEP 3 — Impact Results
+═══════════════════════════════════════════════════════════ */
+function renderStep3() {
+  const results = calcResults();
+  const pct = results.reductionPct;
+
+  // Animate the headline numbers
+  animateNumber('impact-plastic', 0, -pct, 1, '%', '−');
+  animateNumber('impact-cost', 0, results.costPct, 1, '%', results.costPct <= 0 ? '−' : '+');
+
+  // Benchmark
+  const benchFill = document.getElementById('benchmark-fill');
+  const benchDesc = document.getElementById('benchmark-desc');
+  const benchAvg = document.getElementById('benchmark-avg');
+
+  setTimeout(() => {
+    benchFill.style.width = `${Math.min(100, pct).toFixed(1)}%`;
+    benchAvg.style.left = `${INDUSTRY_AVG_REDUCTION}%`;
+    benchAvg.setAttribute('data-label', `Avg ${INDUSTRY_AVG_REDUCTION}%`);
+
+    if (pct >= INDUSTRY_AVG_REDUCTION) {
+      benchDesc.innerHTML = `🎉 You're achieving <strong>${pct.toFixed(1)}%</strong> reduction — above the industry average of ${INDUSTRY_AVG_REDUCTION}%. That puts you in the top quartile of labs taking meaningful action.`;
+    } else {
+      benchDesc.innerHTML = `You're at <strong>${pct.toFixed(1)}%</strong> reduction. Labs taking similar actions typically reach <strong>${INDUSTRY_AVG_REDUCTION}–24%</strong>. Increasing your WoodSafe adoption is the fastest way to close the gap.`;
+    }
+  }, 200);
+
+  // Milestone badge
+  const badge = document.getElementById('milestone-badge');
+  const milestoneText = document.getElementById('milestone-text');
+  badge.classList.remove('visible');
+
+  let badgeText = '';
+  let showBadge = false;
+
+  if (pct >= 50) {
+    badgeText = '🏆 Exceptional — You\'re in the top 5% of labs by plastic reduction';
+    showBadge = true;
+    triggerConfetti();
+  } else if (pct >= 25) {
+    badgeText = '⭐ You\'re in the top 25% of labs taking action';
+    showBadge = true;
+  } else if (pct >= 10) {
+    badgeText = '✅ Great start — you\'ve passed the 10% threshold';
+    showBadge = true;
+  }
+
+  if (showBadge) {
+    milestoneText.textContent = badgeText.replace(/^[^\s]+\s/, '');
+    badge.innerHTML = `<span class="milestone-star">${badgeText.split(' ')[0]}</span><span>${badgeText.replace(/^[^\s]+\s/, '')}</span>`;
+    setTimeout(() => badge.classList.add('visible'), 400);
+  }
+
+  // Breakdown table
+  const tbody = document.getElementById('breakdown-rows');
+  tbody.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    const on = state.on[cat.key];
+    const d = results.details[cat.key];
+    const savedPct = d.base > 0 ? (d.saved / d.base * 100).toFixed(0) : 0;
+
+    const row = document.createElement('div');
+    row.className = 'breakdown-row';
+    row.style.opacity = on ? '1' : '0.4';
+    row.innerHTML = `
+      <div class="br-cat">
+        <div class="br-dot" style="background:${cat.color}"></div>
+        ${cat.label}
+        ${!on ? '<span style="font-size:10px;color:var(--text-soft)">(OFF)</span>' : ''}
+      </div>
+      <div class="br-num">${d.base.toFixed(1)}</div>
+      <div class="br-num">${d.after.toFixed(1)}</div>
+      <div class="br-change">${d.saved > 0.05 ? '−' + d.saved.toFixed(1) : '—'}</div>
+    `;
+    tbody.appendChild(row);
+  });
+
+  // Total row
+  const totalRow = document.createElement('div');
+  totalRow.className = 'breakdown-row';
+  totalRow.style.borderTop = '2px solid var(--border)';
+  totalRow.style.fontWeight = '700';
+  const totalSaved = results.totalBase - results.totalAfter;
+  totalRow.innerHTML = `
+    <div class="br-cat" style="font-weight:800">Total</div>
+    <div class="br-num" style="font-weight:800">${results.totalBase.toFixed(1)}</div>
+    <div class="br-num" style="font-weight:800">${results.totalAfter.toFixed(1)}</div>
+    <div class="br-change" style="font-size:14px;font-weight:800">−${totalSaved.toFixed(1)}</div>
+  `;
+  tbody.appendChild(totalRow);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATION HELPERS
+═══════════════════════════════════════════════════════════ */
+function animateNumber(id, from, to, decimals, suffix, prefix = '') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const duration = 1200;
+  const start = performance.now();
+
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = from + (to - from) * eased;
+    el.textContent = `${prefix}${Math.abs(val).toFixed(decimals)}${suffix}`;
+    if (t < 1) requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+}
+
+function triggerConfetti() {
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  const colors = ['#255c4d', '#3F8A70', '#5BA893', '#82C4AF', '#E7F2EE', '#ffffff'];
+
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: -20px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-delay: ${Math.random() * 0.8}s;
+      animation-duration: ${1.5 + Math.random() * 1.2}s;
+      transform: rotate(${Math.random() * 360}deg);
+      width: ${6 + Math.random() * 8}px;
+      height: ${6 + Math.random() * 8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+    `;
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => { container.innerHTML = ''; }, 3000);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════ */
+function showStep(n) {
+  const panels = document.querySelectorAll('.step-panel');
+  panels.forEach(p => {
+    p.classList.remove('active', 'visible');
+  });
+
+  const target = document.getElementById(`panel-${n}`);
+  target.classList.add('active');
+
+  // Render content for the step
+  if (n === 1) renderStep1();
+  else if (n === 2) renderStep2();
+  else if (n === 3) renderStep3();
+
+  // Trigger transition
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      target.classList.add('visible');
+    });
+  });
+
+  // Update stepper
+  for (let i = 1; i <= 3; i++) {
+    const ind = document.getElementById(`step-indicator-${i}`);
+    ind.classList.remove('active', 'done');
+    if (i < n) ind.classList.add('done');
+    else if (i === n) ind.classList.add('active');
+  }
+
+  // Update nav buttons
+  const btnBack = document.getElementById('btn-back');
+  const btnNext = document.getElementById('btn-next');
+  const btnNextLabel = document.getElementById('btn-next-label');
+
+  btnBack.style.display = n > 1 ? 'block' : 'none';
+
+  if (n === 3) {
+    btnNext.style.display = 'none';
+  } else {
+    btnNext.style.display = 'flex';
+    btnNextLabel.textContent = n === 1 ? 'See Your Actions' : 'See Your Impact';
+  }
+
+  state.step = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNext() {
+  if (state.step < 3) showStep(state.step + 1);
+}
+
+function goBack() {
+  if (state.step > 1) showStep(state.step - 1);
+}
+
+function restartTool() {
+  // Reset state
+  CATEGORIES.forEach(c => { state.on[c.key] = true; });
+  state.actions = {
+    bins:     { woodsafe: 70 },
+    gloves:   { switch4g: 50 },
+    pipettes: { biobased: 50 },
+    tubes:    { biobased: 50 },
+    culture:  { biobased: 30 },
+  };
+  showStep(1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SOCIAL COUNTER — animates up from a base
+═══════════════════════════════════════════════════════════ */
+function animateSocialCounter() {
+  const el = document.getElementById('social-counter');
+  const target = 1247;
+  const start = 1180;
+  const duration = 2000;
+  const startTime = performance.now();
+
+  function step(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(start + (target - start) * eased);
+    el.textContent = val.toLocaleString();
+    if (t < 1) requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DOWNLOAD (stub — generates a simple text summary)
+═══════════════════════════════════════════════════════════ */
+function downloadSummary() {
+  const results = calcResults();
+  const lines = [
+    'PLASTIC CHALLENGE — IMPACT SUMMARY',
+    'Generated by WoodSafe × FrostGreen Tool',
+    '=====================================',
+    '',
+    `Plastic Reduction:  ${results.reductionPct.toFixed(1)}%`,
+    `Estimated Cost Change: ${results.costPct.toFixed(1)}%`,
+    '',
+    'Category Breakdown:',
+    ...CATEGORIES.map(c => {
+      const d = results.details[c.key];
+      return `  ${c.label.padEnd(28)} Before: ${d.base.toFixed(1)} kg  →  After: ${d.after.toFixed(1)} kg  (−${d.saved.toFixed(1)} kg)`;
+    }),
+    '',
+    `Total:  ${results.totalBase.toFixed(1)} kg  →  ${results.totalAfter.toFixed(1)} kg  saved: ${(results.totalBase - results.totalAfter).toFixed(1)} kg`,
+    '',
+    'Methodology: Normalized 100 kg reference model based on Selin et al. (2025) Uppsala study.',
+    'WoodSafe Bio80: 80% plastic reduction per bin switched. Data via Plastic_Challenge_Uppsala.xlsx.'
+  ];
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'plastic-challenge-impact.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  animateSocialCounter();
+  showStep(1);
+});
+</script>
+
+</body>
+</html>
