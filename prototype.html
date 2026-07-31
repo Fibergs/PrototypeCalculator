@@ -1,44 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plastic Challenge — Interactive Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
 
   <style>
     /* ─── Reset & Base ──────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --ws-logo:        #255c4d;
-      --bg-blue:        #E8F4F8;
-      --bg-green:       #E7F2EE;
-      --primary:        #2F6B57;
-      --light-green:    #3F8A70;
-      --neutral-light:  #F7F9FA;
-      --white:          #ffffff;
-      --text-dark:      #1a2e28;
-      --text-mid:       #3d5a52;
-      --text-soft:      #6b8f84;
-      --border:         rgba(47,107,87,0.15);
-      --shadow:         0 4px 24px rgba(37,92,77,0.10);
-      --shadow-lg:      0 12px 48px rgba(37,92,77,0.14);
-
-      /* Category palette */
-      --cat-bins:       #255c4d;
-      --cat-gloves:     #3F8A70;
-      --cat-pipettes:   #5BA893;
-      --cat-tubes:      #82C4AF;
-      --cat-culture:    #B2DECE;
-
-      --step-active:    var(--primary);
-      --step-done:      var(--light-green);
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    html, body {
+    :root {
+      --ws-logo: #255c4d;
+      --bg-blue: #E8F4F8;
+      --bg-green: #E7F2EE;
+      --primary: #2F6B57;
+      --light-green: #3F8A70;
+      --neutral-light: #F7F9FA;
+      --white: #ffffff;
+      --text-dark: #1a2e28;
+      --text-mid: #3d5a52;
+      --text-soft: #6b8f84;
+      --border: rgba(47, 107, 87, 0.15);
+      --shadow: 0 4px 24px rgba(37, 92, 77, 0.10);
+      --shadow-lg: 0 12px 48px rgba(37, 92, 77, 0.14);
+
+      /* Category palette */
+      --cat-bins: #255c4d;
+      --cat-gloves: #3F8A70;
+      --cat-pipettes: #5BA893;
+      --cat-tubes: #82C4AF;
+      --cat-culture: #B2DECE;
+
+      --step-active: var(--primary);
+      --step-done: var(--light-green);
+    }
+
+    html,
+    body {
       height: 100%;
       font-family: 'Montserrat', sans-serif;
       background: var(--bg-green);
@@ -65,7 +74,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 12px rgba(37,92,77,0.06);
+      box-shadow: 0 2px 12px rgba(37, 92, 77, 0.06);
     }
 
     .header-brand {
@@ -74,23 +83,30 @@
       gap: 12px;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      background: var(--ws-logo);
-      border-radius: 8px;
+    .brand-logo-row {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
     }
 
-    .brand-mark svg { color: white; }
+    .brand-logo {
+      display: block;
+      width: auto;
+      object-fit: contain;
+    }
 
-    .brand-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ws-logo);
-      letter-spacing: -0.3px;
+    .brand-logo--frostgreen {
+      height: 20px;
+    }
+
+    .brand-logo--woodsafe {
+      height: 17px;
+    }
+
+    .brand-divider {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--border);
     }
 
     .brand-sub {
@@ -99,6 +115,7 @@
       color: var(--text-soft);
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      margin-top: 3px;
     }
 
     .header-counter {
@@ -111,15 +128,25 @@
     }
 
     .counter-dot {
-      width: 6px; height: 6px;
+      width: 6px;
+      height: 6px;
       background: var(--light-green);
       border-radius: 50%;
       animation: pulse 2s ease-in-out infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.8); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+      }
     }
 
     /* ─── Progress Stepper ──────────────────────────────────────── */
@@ -164,7 +191,8 @@
     }
 
     .step-num {
-      width: 28px; height: 28px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 2px solid var(--border);
       display: flex;
@@ -198,8 +226,13 @@
       white-space: nowrap;
     }
 
-    .step-item.active .step-label { color: var(--primary); }
-    .step-item.done .step-label { color: var(--light-green); }
+    .step-item.active .step-label {
+      color: var(--primary);
+    }
+
+    .step-item.done .step-label {
+      color: var(--light-green);
+    }
 
     /* ─── Main Content ──────────────────────────────────────────── */
     .main {
@@ -258,23 +291,133 @@
       max-width: 520px;
     }
 
-    /* ─── Insight Banner ────────────────────────────────────────── */
-    .insight-banner {
-      background: linear-gradient(135deg, rgba(47,107,87,0.08) 0%, rgba(63,138,112,0.06) 100%);
-      border: 1px solid rgba(47,107,87,0.15);
-      border-left: 3px solid var(--primary);
+    /* ─── Profile Toggle (Lab / Healthcare) ─────────────────────── */
+    .profile-toggle {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 28px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--primary);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin: 16px 0 20px;
     }
 
-    .insight-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .profile-btn {
+      border: none;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+      padding: 8px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .profile-btn:hover:not(.active) {
+      color: var(--primary);
+    }
+
+    .profile-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ─── Tip Card (rotating insight / principle hints) ─────────── */
+    .tip-card {
+      background: linear-gradient(135deg, rgba(47, 107, 87, 0.08) 0%, rgba(63, 138, 112, 0.06) 100%);
+      border: 1px solid rgba(47, 107, 87, 0.15);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 56px;
+    }
+
+    .tip-icon {
+      font-size: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tip-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tip-body {
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .tip-body.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tip-type {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .tip-type.tip-insight {
+      background: rgba(37, 92, 77, 0.14);
+      color: var(--ws-logo);
+    }
+
+    .tip-type.tip-principle {
+      background: rgba(63, 138, 112, 0.16);
+      color: var(--light-green);
+    }
+
+    .tip-text {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--primary);
+    }
+
+    /* All tip text is a short landing phrase, not a full sentence — sized up
+       so it reads as a headline, not lost paragraph text. */
+    .tip-text--insight,
+    .tip-text--principle {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      color: var(--ws-logo);
+    }
+
+    .tip-dots {
+      display: flex;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .tip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(47, 107, 87, 0.25);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .tip-dot.active {
+      background: var(--primary);
+      transform: scale(1.4);
+    }
 
     /* ─── Step 1: Category Cards ────────────────────────────────── */
     .layout-split {
@@ -307,7 +450,9 @@
     .cat-card::before {
       content: '';
       position: absolute;
-      left: 0; top: 0; bottom: 0;
+      left: 0;
+      top: 0;
+      bottom: 0;
       width: 4px;
       border-radius: 14px 0 0 14px;
       background: var(--cat-color, var(--primary));
@@ -315,32 +460,43 @@
       transition: opacity 0.25s ease;
     }
 
-    .cat-card.on::before { opacity: 1; }
+    .cat-card.on::before {
+      opacity: 1;
+    }
 
     .cat-card.on {
       border-color: var(--cat-color, var(--primary));
-      background: rgba(231,242,238,0.6);
-      box-shadow: 0 2px 12px rgba(47,107,87,0.08);
+      background: rgba(231, 242, 238, 0.6);
+      box-shadow: 0 2px 12px rgba(47, 107, 87, 0.08);
     }
 
     .cat-card:hover:not(.on) {
-      border-color: rgba(47,107,87,0.3);
+      border-color: rgba(47, 107, 87, 0.3);
       transform: translateY(-1px);
       box-shadow: var(--shadow);
     }
 
     .cat-icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      background: rgba(231,242,238,0.8);
+      background: rgba(231, 242, 238, 0.8);
       flex-shrink: 0;
+      padding: 6px;
     }
 
-    .cat-info { flex: 1; }
+    .cat-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cat-info {
+      flex: 1;
+    }
 
     .cat-name {
       font-size: 14px;
@@ -362,7 +518,8 @@
     }
 
     .cat-toggle {
-      width: 44px; height: 24px;
+      width: 44px;
+      height: 24px;
       border-radius: 12px;
       background: #d0dbd8;
       position: relative;
@@ -373,12 +530,14 @@
     .cat-toggle::after {
       content: '';
       position: absolute;
-      left: 3px; top: 3px;
-      width: 18px; height: 18px;
+      left: 3px;
+      top: 3px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: white;
       transition: transform 0.25s ease;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
     }
 
     .cat-card.on .cat-toggle {
@@ -453,10 +612,13 @@
       transition: opacity 0.3s ease;
     }
 
-    .legend-row.off { opacity: 0.3; }
+    .legend-row.off {
+      opacity: 0.3;
+    }
 
     .legend-dot {
-      width: 10px; height: 10px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -482,10 +644,157 @@
       align-items: start;
     }
 
+    /* ─── Reduction rings (shared by spotlight row + sidebar) ─────── */
+    .pie-ring-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pie-ring-wrap svg {
+      display: block;
+    }
+
+    .pie-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .pie-ring-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .pie-muted {
+      opacity: 0.45;
+    }
+
+    .pie-muted .pie-ring-val {
+      color: var(--text-soft);
+    }
+
+    /* Spotlight row — sits between the tip card and the sliders */
+    .pie-spotlight-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .pie-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: box-shadow 0.25s ease, transform 0.25s ease, opacity 0.3s ease;
+    }
+
+    .pie-card:not(.pie-muted):hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .pie-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pie-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .pie-card-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    /* Sidebar pair — sits at the top of the sticky compare panel */
+    .sidebar-pies {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-pie {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: opacity 0.3s ease;
+    }
+
+    .sidebar-pie-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
     .action-cards {
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    /* ── Scrub tip — small, translucent tooltip pinned directly above the
+       first number field. Persists until the user makes their first change
+       on any lever (this or a later visit to Step 2), then fades for good.
+       Positioned by JS (top/left, appended to <body>) so it isn't clipped
+       by .action-card's overflow:hidden and tracks the field precisely. ── */
+    .scrub-tip-float {
+      position: absolute;
+      transform: translate(-50%, calc(-100% - 9px));
+      background: rgba(26, 46, 40, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(26, 46, 40, 0.18);
+      z-index: 500;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .scrub-tip-float.visible {
+      opacity: 1;
+    }
+
+    .scrub-tip-float::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 7px;
+      height: 7px;
+      background: inherit;
+      transform: translateX(-50%) rotate(45deg);
+      border-radius: 1px;
     }
 
     .action-card {
@@ -504,10 +813,22 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .action-cat-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
+    .action-cat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(231, 242, 238, 0.8);
       flex-shrink: 0;
+      padding: 5px;
+    }
+
+    .action-cat-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .action-cat-name {
@@ -526,8 +847,15 @@
       border-radius: 5px;
     }
 
-    .tag-replace { background: rgba(37,92,77,0.10); color: var(--ws-logo); }
-    .tag-reduce  { background: rgba(63,138,112,0.12); color: var(--light-green); }
+    .tag-replace {
+      background: rgba(37, 92, 77, 0.10);
+      color: var(--ws-logo);
+    }
+
+    .tag-reduce {
+      background: rgba(63, 138, 112, 0.12);
+      color: var(--light-green);
+    }
 
     .action-card-body {
       padding: 16px 20px;
@@ -536,97 +864,191 @@
       gap: 16px;
     }
 
-    .action-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Lever-bearing cards (Replace + Reduce) — accordion rows instead of flex gap */
+    .action-card-body.action-card-body--levers {
+      padding: 4px 20px 12px;
+      gap: 0;
     }
 
-    .action-label-row {
+    .lever-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .lever-row:first-child {
+      border-top: none;
+    }
+
+    .lever-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .action-label {
+    .lever-label {
+      flex: 1;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-mid);
     }
 
-    .action-value-badge {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      background: rgba(47,107,87,0.08);
-      padding: 2px 10px;
-      border-radius: 20px;
-      min-width: 44px;
-      text-align: center;
+    .lever-chevron {
+      color: var(--text-soft);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
     }
 
-    /* Preset buttons */
-    .preset-row {
+    .lever-row.open .lever-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lever-body {
+      display: none;
+      padding: 0 0 16px 0;
+    }
+
+    .lever-row.open .lever-body {
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .preset-btn {
-      flex: 1;
-      padding: 8px 4px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      background: var(--white);
-      font-family: 'Montserrat', sans-serif;
+    .lever-desc {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--text-mid);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: center;
+      color: var(--text-soft);
+      line-height: 1.5;
     }
 
-    .preset-btn:hover {
-      border-color: var(--light-green);
-      color: var(--primary);
+    .lever-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--light-green);
+      margin-top: 4px;
     }
 
-    .preset-btn.active {
+    /* ── Scrub field — click-and-hold-drag to change value (Final Cut-style),
+       single click to type an exact number. Replaces slider + presets. ── */
+    .scrub-field {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 56px;
+      padding: 5px 10px 5px 12px;
+      background: rgba(47, 107, 87, 0.08);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: ns-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .scrub-field:hover {
+      background: rgba(47, 107, 87, 0.13);
+    }
+
+    .scrub-field:hover .scrub-carets {
+      opacity: 0.9;
+    }
+
+    .scrub-field:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(47, 107, 87, 0.15);
+    }
+
+    .scrub-field.scrubbing {
       background: var(--primary);
       border-color: var(--primary);
+    }
+
+    .scrub-field.scrubbing .scrub-value,
+    .scrub-field.scrubbing .scrub-unit,
+    .scrub-field.scrubbing .scrub-carets {
       color: white;
     }
 
-    /* Range slider */
-    .styled-range {
-      width: 100%;
-      height: 4px;
-      -webkit-appearance: none;
-      appearance: none;
-      background: linear-gradient(
-        to right,
-        var(--primary) 0%,
-        var(--primary) var(--progress, 50%),
-        #d5e5e0 var(--progress, 50%),
-        #d5e5e0 100%
-      );
-      border-radius: 4px;
-      cursor: pointer;
-      outline: none;
+    .scrub-field.scrubbing .scrub-carets {
+      opacity: 1;
     }
 
-    .styled-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px; height: 20px;
-      border-radius: 50%;
+    .scrub-text {
+      display: flex;
+      align-items: baseline;
+      gap: 1px;
+    }
+
+    .scrub-value,
+    .scrub-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    .scrub-unit {
+      opacity: 0.7;
+    }
+
+    /* Stacked up/down carets — the universal "drag me" signifier used by
+       Photoshop/After Effects/Final Cut numeric fields. Always faintly
+       visible so the drag affordance doesn't rely on discovery-by-hover. */
+    .scrub-carets {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-soft);
+      opacity: 0.55;
+      pointer-events: none;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .scrub-field.editing {
+      cursor: text;
+      padding: 4px 10px;
       background: var(--white);
-      border: 3px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(47,107,87,0.25);
-      cursor: pointer;
-      transition: transform 0.15s ease;
+      border-color: var(--primary);
     }
 
-    .styled-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    /* One-time hint bob — plays once on the first scrub field the first time
+       Step 2 is shown in a session, to teach the drag gesture. */
+    @keyframes scrubHintBob {
+      0% { transform: translateY(0); }
+      22% { transform: translateY(-5px); }
+      48% { transform: translateY(1px); }
+      70% { transform: translateY(-2px); }
+      100% { transform: translateY(0); }
+    }
+
+    .scrub-field.scrub-hint {
+      animation: scrubHintBob 1.1s ease-in-out 1;
+    }
+
+    .scrub-input {
+      width: 34px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+      padding: 0;
+    }
+
+    /* While scrubbing, lock the cursor/selection app-wide so fast drags
+       don't lose the gesture when the pointer crosses other elements. */
+    body.scrub-active,
+    body.scrub-active * {
+      cursor: ns-resize !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
 
     /* Before vs After mini-donut in step 2 */
     .compare-panel {
@@ -754,7 +1176,7 @@
       width: 100px;
       height: 100px;
       border-radius: 50%;
-      background: rgba(47,107,87,0.05);
+      background: rgba(47, 107, 87, 0.05);
     }
 
     .hero-card.primary-card {
@@ -763,7 +1185,7 @@
     }
 
     .hero-card.primary-card::before {
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .hero-num {
@@ -792,7 +1214,9 @@
       margin-bottom: 4px;
     }
 
-    .hero-card.primary-card .hero-unit { color: rgba(255,255,255,0.75); }
+    .hero-card.primary-card .hero-unit {
+      color: rgba(255, 255, 255, 0.75);
+    }
 
     .hero-desc {
       font-size: 12px;
@@ -800,7 +1224,9 @@
       color: var(--text-soft);
     }
 
-    .hero-card.primary-card .hero-desc { color: rgba(255,255,255,0.55); }
+    .hero-card.primary-card .hero-desc {
+      color: rgba(255, 255, 255, 0.55);
+    }
 
     /* Milestone badge */
     .milestone-badge {
@@ -808,7 +1234,7 @@
       align-items: center;
       gap: 8px;
       background: linear-gradient(135deg, #e7f2ee 0%, #d1ece4 100%);
-      border: 1px solid rgba(47,107,87,0.25);
+      border: 1px solid rgba(47, 107, 87, 0.25);
       border-radius: 30px;
       padding: 10px 20px;
       font-size: 13px;
@@ -824,7 +1250,9 @@
       transform: scale(1);
     }
 
-    .milestone-star { font-size: 18px; }
+    .milestone-star {
+      font-size: 18px;
+    }
 
     /* Benchmark line */
     .benchmark-block {
@@ -852,6 +1280,7 @@
       border-radius: 10px;
       position: relative;
       overflow: visible;
+      margin-top: 22px;
       margin-bottom: 10px;
     }
 
@@ -904,7 +1333,7 @@
       display: grid;
       grid-template-columns: 1fr 80px 80px 70px;
       padding: 12px 20px;
-      background: rgba(231,242,238,0.8);
+      background: rgba(231, 242, 238, 0.8);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.8px;
@@ -917,13 +1346,18 @@
       display: grid;
       grid-template-columns: 1fr 80px 80px 70px;
       padding: 14px 20px;
-      border-bottom: 1px solid rgba(231,242,238,0.8);
+      border-bottom: 1px solid rgba(231, 242, 238, 0.8);
       align-items: center;
       transition: background 0.2s ease;
     }
 
-    .breakdown-row:last-child { border-bottom: none; }
-    .breakdown-row:hover { background: rgba(231,242,238,0.4); }
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .breakdown-row:hover {
+      background: rgba(231, 242, 238, 0.4);
+    }
 
     .br-cat {
       display: flex;
@@ -934,9 +1368,10 @@
       color: var(--text-dark);
     }
 
-    .br-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
+    .br-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
       flex-shrink: 0;
     }
 
@@ -973,13 +1408,13 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 16px rgba(37,92,77,0.25);
+      box-shadow: 0 4px 16px rgba(37, 92, 77, 0.25);
     }
 
     .btn-primary:hover {
       background: var(--primary);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37,92,77,0.30);
+      box-shadow: 0 8px 24px rgba(37, 92, 77, 0.30);
     }
 
     .btn-outline {
@@ -997,7 +1432,7 @@
 
     .btn-outline:hover {
       border-color: var(--primary);
-      background: rgba(47,107,87,0.05);
+      background: rgba(47, 107, 87, 0.05);
     }
 
     /* ─── Navigation Footer ─────────────────────────────────────── */
@@ -1019,7 +1454,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 16px rgba(47,107,87,0.25);
+      box-shadow: 0 4px 16px rgba(47, 107, 87, 0.25);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1028,7 +1463,7 @@
     .btn-next:hover {
       background: var(--ws-logo);
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(47,107,87,0.32);
+      box-shadow: 0 8px 28px rgba(47, 107, 87, 0.32);
     }
 
     .btn-next:disabled {
@@ -1058,8 +1493,10 @@
     /* ─── Confetti celebration ──────────────────────────────────── */
     .confetti-container {
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 9999;
       overflow: hidden;
@@ -1067,688 +1504,1321 @@
 
     .confetti-piece {
       position: absolute;
-      width: 8px; height: 8px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
       opacity: 0;
       animation: confetti-fall 2s ease-in forwards;
     }
 
     @keyframes confetti-fall {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
     }
 
     /* ─── Social proof counter anim ─────────────────────────────── */
     @keyframes count-up {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ─── Responsive ────────────────────────────────────────────── */
     @media (max-width: 768px) {
-      .layout-split, .actions-layout {
+
+      .layout-split,
+      .actions-layout {
         grid-template-columns: 1fr;
       }
-      .donut-panel, .compare-panel {
+
+      .donut-panel,
+      .compare-panel {
         position: static;
         order: -1;
       }
-      .impact-heroes { grid-template-columns: 1fr 1fr; }
-      .app-header { padding: 0 16px; }
-      .main { padding: 24px 16px; }
-      .step-label { display: none; }
-      .stepper-wrap { padding: 0 16px; }
+
+      .impact-heroes {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .app-header {
+        padding: 0 16px;
+      }
+
+      .main {
+        padding: 24px 16px;
+      }
+
+      .step-label {
+        display: none;
+      }
+
+      .stepper-wrap {
+        padding: 0 16px;
+      }
     }
 
     @media (max-width: 480px) {
-      .impact-heroes { grid-template-columns: 1fr; }
-      .hero-num { font-size: 40px; }
+      .impact-heroes {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-num {
+        font-size: 40px;
+      }
     }
   </style>
 </head>
 
 <body>
-<div class="app-shell" id="app">
+  <div class="app-shell" id="app">
 
-  <!-- ── Header ── -->
-  <header class="app-header">
-    <div class="header-brand">
-      <div class="brand-mark">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <!-- ── Header ── -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div>
+          <div class="brand-logo-row">
+            <img class="brand-logo brand-logo--frostgreen"
+              src="FrostGreen and WoodSafe BrandKit/FrostGreen without Tree Vektor_2025 3.png" alt="FrostGreen" />
+          </div>
+          <div class="brand-sub">Plastic Challenge Tool</div>
+        </div>
+      </div>
+      <div class="header-counter">
+        <div class="counter-dot"></div>
+        <span><strong id="social-counter">1,247</strong> labs have calculated their impact</span>
+      </div>
+    </header>
+
+    <!-- ── Stepper ── -->
+    <div class="stepper-wrap">
+      <div class="stepper">
+        <div class="step-item active" id="step-indicator-1">
+          <div class="step-num">1</div>
+          <div class="step-label">Your Lab Today</div>
+        </div>
+        <div class="step-item" id="step-indicator-2">
+          <div class="step-num">2</div>
+          <div class="step-label">Your Actions</div>
+        </div>
+        <div class="step-item" id="step-indicator-3">
+          <div class="step-num">3</div>
+          <div class="step-label">Your Impact</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Main ── -->
+    <div class="main">
+
+      <!-- ════════════ STEP 1 ════════════ -->
+      <div class="step-panel active" id="panel-1">
+
+        <div class="step-heading">
+          <div class="step-eyebrow">Step 1 of 3</div>
+          <div class="step-title">What does your lab use?</div>
+          <div class="step-subtitle">Toggle the product categories your facility currently uses. We'll show you where
+            your plastic footprint sits today.</div>
+        </div>
+
+        <div class="profile-toggle" id="profile-toggle">
+          <button class="profile-btn active" data-profile="lab">Lab</button>
+          <button class="profile-btn" data-profile="healthcare">Healthcare</button>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon" id="tip-icon-1"></div>
+          <div class="tip-content">
+            <div class="tip-body" id="tip-body-1">
+              <span class="tip-type" id="tip-type-1"></span>
+              <div class="tip-text" id="tip-text-1"></div>
+            </div>
+            <div class="tip-dots" id="tip-dots-1"></div>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <div class="category-grid" id="cat-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="donut-panel">
+            <div class="donut-title">Plastic Footprint Today</div>
+            <div class="donut-svg-wrap">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#eef3f1" stroke-width="18" />
+                <g id="donut-segments"></g>
+              </svg>
+              <div class="donut-center">
+                <div class="donut-center-val" id="donut-total">100%</div>
+                <div class="donut-center-lbl">of footprint</div>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /panel-1 -->
+
+      <!-- ════════════ STEP 2 ════════════ -->
+      <div class="step-panel" id="panel-2">
+
+        <div class="step-heading">
+          <div class="step-eyebrow">Step 2 of 3</div>
+          <div class="step-title">Choose your actions</div>
+          <div class="step-subtitle">For each product line, set how far you'll go. Switching bins to WoodSafe or
+            reducing glove weight are the two highest-leverage moves.</div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon" id="tip-icon-2"></div>
+          <div class="tip-content">
+            <div class="tip-body" id="tip-body-2">
+              <span class="tip-type" id="tip-type-2"></span>
+              <div class="tip-text" id="tip-text-2"></div>
+            </div>
+            <div class="tip-dots" id="tip-dots-2"></div>
+          </div>
+        </div>
+
+        <div class="actions-layout">
+          <div class="action-cards" id="action-cards">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="compare-panel">
+            <div class="compare-title">Before vs. After</div>
+            <div class="sidebar-pies" id="sidebar-pies">
+              <!-- Populated by JS: Gloves + Total Plastic Reduction rings -->
+            </div>
+            <div class="compare-bars" id="compare-bars">
+              <!-- Populated by JS -->
+            </div>
+            <div class="compare-totals">
+              <div class="compare-stat">
+                <div class="compare-stat-val" id="compare-before">100%</div>
+                <div class="compare-stat-lbl">Before</div>
+              </div>
+              <div style="font-size:22px;color:var(--light-green);">→</div>
+              <div class="compare-stat">
+                <div class="compare-stat-val" id="compare-after" style="color:var(--light-green)">—</div>
+                <div class="compare-stat-lbl">After</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /panel-2 -->
+
+      <!-- ════════════ STEP 3 ════════════ -->
+      <div class="step-panel" id="panel-3">
+
+        <div class="step-heading" style="text-align:center;">
+          <div class="step-eyebrow">Your Impact</div>
+          <div class="step-title">Here's what your choices mean</div>
+        </div>
+
+        <div class="impact-layout">
+
+          <!-- Milestone badge -->
+          <div class="milestone-badge" id="milestone-badge">
+            <span class="milestone-star">🏆</span>
+            <span id="milestone-text">You're in the top 25% of labs taking action</span>
+          </div>
+
+          <!-- Hero stats -->
+          <div class="impact-heroes">
+            <div class="hero-card primary-card">
+              <div class="hero-num" id="impact-plastic">−0%</div>
+              <div class="hero-unit">Plastic Reduction</div>
+              <div class="hero-desc">less fossil-based plastic vs. today</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-num" id="impact-cost">−0%</div>
+              <div class="hero-unit">Cost Change</div>
+              <div class="hero-desc" id="impact-cost-desc">estimated net impact on total spend</div>
+            </div>
+          </div>
+
+          <!-- Benchmark -->
+          <div class="benchmark-block">
+            <div class="benchmark-title">How you compare — Benchmark</div>
+            <div class="benchmark-track">
+              <div class="benchmark-fill" id="benchmark-fill" style="width:0%"></div>
+              <div class="benchmark-avg-line" id="benchmark-avg" data-label="Avg 18%" style="left:18%"></div>
+            </div>
+            <div class="benchmark-desc" id="benchmark-desc">
+              Labs taking similar actions typically achieve <strong>18–24%</strong> plastic reduction. You're on track.
+            </div>
+          </div>
+
+          <!-- Category breakdown -->
+          <div class="breakdown-table">
+            <div class="breakdown-header">
+              <span>Category</span>
+              <span style="text-align:right">Before</span>
+              <span style="text-align:right">After</span>
+              <span style="text-align:right">Saved</span>
+            </div>
+            <div id="breakdown-rows">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="cta-row">
+            <button class="btn-primary" onclick="downloadSummary()">⬇ Download Impact Summary</button>
+            <button class="btn-outline" onclick="restartTool()">↩ Recalculate</button>
+          </div>
+
+        </div>
+
+      </div><!-- /panel-3 -->
+
+    </div><!-- /main -->
+
+    <!-- ── Nav Footer ── -->
+    <div class="nav-footer" id="nav-footer">
+      <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← Back</button>
+      <button class="btn-next" id="btn-next" onclick="goNext()">
+        <span id="btn-next-label">See Your Actions</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="M12 5l7 7-7 7" />
         </svg>
-      </div>
-      <div>
-        <div class="brand-name">WoodSafe × FrostGreen</div>
-        <div class="brand-sub">Plastic Challenge Tool</div>
-      </div>
+      </button>
     </div>
-    <div class="header-counter">
-      <div class="counter-dot"></div>
-      <span><strong id="social-counter">1,247</strong> labs have calculated their impact</span>
-    </div>
-  </header>
 
-  <!-- ── Stepper ── -->
-  <div class="stepper-wrap">
-    <div class="stepper">
-      <div class="step-item active" id="step-indicator-1">
-        <div class="step-num">1</div>
-        <div class="step-label">Your Lab Today</div>
-      </div>
-      <div class="step-item" id="step-indicator-2">
-        <div class="step-num">2</div>
-        <div class="step-label">Your Actions</div>
-      </div>
-      <div class="step-item" id="step-indicator-3">
-        <div class="step-num">3</div>
-        <div class="step-label">Your Impact</div>
-      </div>
-    </div>
-  </div>
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confetti"></div>
 
-  <!-- ── Main ── -->
-  <div class="main">
+  </div><!-- /app -->
 
-    <!-- ════════════ STEP 1 ════════════ -->
-    <div class="step-panel active" id="panel-1">
+  <script>
+    /* ═══════════════════════════════════════════════════════════
+       DATA — Derived from calculator.js baselines (reference only)
+       All values are the normalized 100 kg model proportions.
+    ═══════════════════════════════════════════════════════════ */
+    const CATEGORIES = [
+      { key: 'bins', label: 'Hazardous Waste Bins', icon: 'Action Icons/Hazardous Waste Bins.png', baseKg: 31.0, color: '#255c4d', detail: '50L / 25L / 12L / smaller', ratio: 0.31, co2: 6 },
+      { key: 'gloves', label: 'Gloves', icon: 'Action Icons/Gloves.png', baseKg: 26.0, color: '#3F8A70', detail: 'Vinyl / latex / nitrile', ratio: 0.26, co2: 8 },
+      { key: 'pipettes', label: 'Pipette Tips', icon: 'Action Icons/Pipette tips.png', baseKg: 20.0, color: '#5BA893', detail: 'Large / medium / small tips', ratio: 0.20, co2: 7 },
+      { key: 'tubes', label: 'Tubes', icon: 'Action Icons/Tubes.png', baseKg: 12.0, color: '#82C4AF', detail: 'Large & small tubes', ratio: 0.12, co2: 7 },
+      { key: 'culture', label: 'Cell Culture', icon: 'Action Icons/Cell Culture.png', baseKg: 11.0, color: '#B2DECE', detail: 'Flasks, dishes, consumables', ratio: 0.11, co2: 7 },
+    ];
 
-      <div class="step-heading">
-        <div class="step-eyebrow">Step 1 of 3</div>
-        <div class="step-title">What does your lab use?</div>
-        <div class="step-subtitle">Toggle the product categories your facility currently uses. We'll show you where your plastic footprint sits today.</div>
-      </div>
+    // Healthcare profile. Gloves/Waste Bins reuse Lab's exact Replace/Reduce
+    // formulas (same product physics, different baseKg split). Aprons has no
+    // Replace/Reduce data yet, so it's shown but stays unchanged (no lever).
+    // "Other" is intentionally excluded — not selectable, not actionable.
+    // "Aprons" has no icon artwork yet — using an emoji placeholder.
+    const HEALTHCARE_CATEGORIES = [
+      { key: 'hc_gloves', label: 'Gloves', icon: 'Action Icons/Gloves.png', baseKg: 32.0, color: '#3F8A70', detail: 'Vinyl / latex / nitrile', ratio: 0.32 },
+      { key: 'hc_bins', label: 'Waste Bins', icon: 'Action Icons/Hazardous Waste Bins.png', baseKg: 18.0, color: '#255c4d', detail: 'Clinical & hazardous waste', ratio: 0.18 },
+      { key: 'hc_aprons', label: 'Aprons', icon: '🥼', baseKg: 24.0, color: '#5BA893', detail: 'Disposable protective aprons', ratio: 0.24 },
+    ];
 
-      <div class="insight-banner">
-        <span class="insight-icon">💡</span>
-        In a typical lab, hazardous waste bins alone account for <strong>31%</strong> of all single-use plastic consumed annually.
-      </div>
+    function getActiveCategories() {
+      return state.profile === 'healthcare' ? HEALTHCARE_CATEGORIES : CATEGORIES;
+    }
 
-      <div class="layout-split">
-        <div class="category-grid" id="cat-grid">
-          <!-- Populated by JS -->
-        </div>
+    // Renders either an <img> (Action Icons artwork) or a plain emoji glyph,
+    // depending on what the category's `icon` field contains. Pass className
+    // to size it directly (e.g. 'br-icon') instead of wrapping it.
+    function catIconHtml(cat, className) {
+      const cls = className ? ` class="${className}"` : '';
+      const isImage = typeof cat.icon === 'string' && cat.icon.indexOf('/') !== -1;
+      return isImage
+        ? `<img${cls} src="${cat.icon}" alt="${cat.label}" />`
+        : `<span${cls} style="font-size:22px;line-height:1;">${cat.icon}</span>`;
+    }
 
-        <div class="donut-panel">
-          <div class="donut-title">Plastic Footprint Today</div>
-          <div class="donut-svg-wrap">
-            <svg width="160" height="160" viewBox="0 0 160 160">
-              <circle cx="80" cy="80" r="62" fill="none" stroke="#eef3f1" stroke-width="18"/>
-              <g id="donut-segments"></g>
-            </svg>
-            <div class="donut-center">
-              <div class="donut-center-val" id="donut-total">100</div>
-              <div class="donut-center-lbl">kg / yr</div>
-            </div>
-          </div>
-          <div class="donut-legend" id="donut-legend">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </div>
+    const INDUSTRY_AVG_REDUCTION = 18; // %
 
-    </div><!-- /panel-1 -->
+    /* ═══════════════════════════════════════════════════════════
+       TIPS — rotating hint cards per step.
+       Sourced from the Uppsala University procurement study (Selin et al.)
+       and the MyGreenLab "Mass Action" article. type: 'insight' (data-driven)
+       or 'principle' (educative, waste-hierarchy framing).
+    ═══════════════════════════════════════════════════════════ */
+    const TIPS = {
+      1: [
+        { type: 'insight', icon: '📊', text: 'Five Categories, Nearly All Mass' },
+        { type: 'insight', icon: '⚖️', text: 'Bins: The Heaviest Category by Weight' },
+        { type: 'principle', icon: '♻️', text: 'Reduce → Replace → Reuse → Recycle' },
+        { type: 'insight', icon: '🌍', text: 'Lab Plastic Waste Is Scope 3' },
+      ],
+      2: [
+        { type: 'insight', icon: '🎯', text: 'WoodSafe Bins Cut GHG by 66%' },
+        { type: 'insight', icon: '📈', text: 'Bins Are Your Biggest Lever' },
+        { type: 'principle', icon: '♻️', text: 'Reduce, Replace, Reuse Before Recycling' },
+        { type: 'insight', icon: '🧤', text: 'Up to 11,000 Gloves Used Daily' },
+        { type: 'insight', icon: '🧪', text: 'Pipette Tips: Volume Beats Weight' },
+      ],
+    };
 
-    <!-- ════════════ STEP 2 ════════════ -->
-    <div class="step-panel" id="panel-2">
+    const tipState = {};
 
-      <div class="step-heading">
-        <div class="step-eyebrow">Step 2 of 3</div>
-        <div class="step-title">Choose your actions</div>
-        <div class="step-subtitle">For each product line, set how far you'll go. Switching bins to WoodSafe Bio80 or reducing glove weight are the two highest-leverage moves.</div>
-      </div>
+    function renderTip(page, idx) {
+      const tips = TIPS[page];
+      if (!tips || !tips.length) return;
+      const tip = tips[idx];
 
-      <div class="insight-banner" id="step2-insight">
-        <span class="insight-icon">🎯</span>
-        Switching <strong>100%</strong> of fossil-plastic bins to WoodSafe Bio80 eliminates <strong>80%</strong> of plastic per bin switched — no change to your workflow needed.
-      </div>
+      if (!tipState[page]) tipState[page] = {};
+      tipState[page].index = idx;
 
-      <div class="actions-layout">
-        <div class="action-cards" id="action-cards">
-          <!-- Populated by JS -->
-        </div>
+      const icon = document.getElementById(`tip-icon-${page}`);
+      const body = document.getElementById(`tip-body-${page}`);
+      const typeEl = document.getElementById(`tip-type-${page}`);
+      const textEl = document.getElementById(`tip-text-${page}`);
+      const dotsEl = document.getElementById(`tip-dots-${page}`);
+      if (!icon || !body || !typeEl || !textEl || !dotsEl) return;
 
-        <div class="compare-panel">
-          <div class="compare-title">Before vs. After</div>
-          <div class="compare-bars" id="compare-bars">
-            <!-- Populated by JS -->
-          </div>
-          <div class="compare-totals">
-            <div class="compare-stat">
-              <div class="compare-stat-val" id="compare-before">100</div>
-              <div class="compare-stat-lbl">Before (kg)</div>
-            </div>
-            <div style="font-size:22px;color:var(--light-green);">→</div>
-            <div class="compare-stat">
-              <div class="compare-stat-val" id="compare-after" style="color:var(--light-green)">—</div>
-              <div class="compare-stat-lbl">After (kg)</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      body.classList.remove('visible');
+      setTimeout(() => {
+        icon.textContent = tip.icon;
+        typeEl.textContent = tip.type === 'insight' ? 'Insight' : 'Good to Know';
+        typeEl.className = `tip-type tip-${tip.type}`;
+        textEl.textContent = tip.text;
+        textEl.className = `tip-text tip-text--${tip.type}`;
+        body.classList.add('visible');
+      }, 220);
 
-    </div><!-- /panel-2 -->
+      dotsEl.innerHTML = tips.map((_, i) =>
+        `<span class="tip-dot ${i === idx ? 'active' : ''}" data-i="${i}"></span>`
+      ).join('');
+      dotsEl.querySelectorAll('.tip-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          restartTipTimer(page, parseInt(dot.dataset.i, 10));
+        });
+      });
+    }
 
-    <!-- ════════════ STEP 3 ════════════ -->
-    <div class="step-panel" id="panel-3">
+    function restartTipTimer(page, idx) {
+      if (tipState[page] && tipState[page].timer) clearInterval(tipState[page].timer);
+      renderTip(page, idx);
+      tipState[page].timer = setInterval(() => {
+        const tips = TIPS[page];
+        const next = (tipState[page].index + 1) % tips.length;
+        renderTip(page, next);
+      }, 7000);
+    }
 
-      <div class="step-heading" style="text-align:center;">
-        <div class="step-eyebrow">Your Impact</div>
-        <div class="step-title">Here's what your choices mean</div>
-      </div>
+    function startTips(page) {
+      if (!TIPS[page]) return;
+      restartTipTimer(page, 0);
+    }
 
-      <div class="impact-layout">
+    function stopTips(page) {
+      if (tipState[page] && tipState[page].timer) {
+        clearInterval(tipState[page].timer);
+        tipState[page].timer = null;
+      }
+    }
 
-        <!-- Milestone badge -->
-        <div class="milestone-badge" id="milestone-badge">
-          <span class="milestone-star">🏆</span>
-          <span id="milestone-text">You're in the top 25% of labs taking action</span>
-        </div>
+    /* ═══════════════════════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════════════════════ */
+    const state = {
+      step: 1,
+      profile: 'lab', // 'lab' | 'healthcare' — toggled on Step 1
+      on: {
+        bins: true, gloves: true, pipettes: true, tubes: true, culture: true,
+        // Healthcare categories
+        hc_gloves: true, hc_bins: true, hc_aprons: true,
+      },
+      actions: {
+        bins: { woodsafe: 70, reduce: 30 },   // % WoodSafe adoption, % less bin usage (defaults match calculator.js)
+        gloves: { switch4g: 100, reduce: 20 },   // % switch to 3g gloves (lighter), % fewer gloves used (defaults match calculator.js: gloves_replace=100, gloves_reduce=20)
+        // pipettes/tubes/culture have no Reduce/Reuse action — calculator.js has no
+        // such input or formula for these 3 categories yet (see ACTION_CONFIGS note below)
+        pipettes: { biobased: 50 },
+        tubes: { biobased: 50 },
+        culture: { biobased: 30 },
+        // Healthcare Gloves/Waste Bins mirror Lab's defaults exactly (same formulas)
+        hc_gloves: { switch4g: 100, reduce: 20 },
+        hc_bins: { woodsafe: 70, reduce: 30 },
+      }
+    };
 
-        <!-- Hero stats -->
-        <div class="impact-heroes">
-          <div class="hero-card primary-card">
-            <div class="hero-num" id="impact-plastic">−0%</div>
-            <div class="hero-unit">Plastic Reduction</div>
-            <div class="hero-desc">less fossil-based plastic vs. today</div>
-          </div>
-          <div class="hero-card">
-            <div class="hero-num" id="impact-cost">−0%</div>
-            <div class="hero-unit">Cost Change</div>
-            <div class="hero-desc">estimated net impact on total spend</div>
-          </div>
-        </div>
+    /* ═══════════════════════════════════════════════════════════
+       CALCULATION ENGINE (inline — derived from calculator.js)
+    ═══════════════════════════════════════════════════════════ */
+    function calcRemaining(key, baseKg) {
+      const a = state.actions;
+      if (!state.on[key]) return baseKg; // unchanged if OFF
 
-        <!-- Benchmark -->
-        <div class="benchmark-block">
-          <div class="benchmark-title">How you compare — Benchmark</div>
-          <div class="benchmark-track">
-            <div class="benchmark-fill" id="benchmark-fill" style="width:0%"></div>
-            <div class="benchmark-avg-line" id="benchmark-avg" data-label="Avg 18%" style="left:18%"></div>
-          </div>
-          <div class="benchmark-desc" id="benchmark-desc">
-            Labs taking similar actions typically achieve <strong>18–24%</strong> plastic reduction. You're on track.
-          </div>
-        </div>
+      if (key === 'bins') {
+        // Ported from calculator.js: reduce total bin volume first (rightsizing/
+        // sorting), then WoodSafe replaces 80% plastic on whatever remains.
+        // Gloves reduction also contributes to bin volume (glove_bin_coefficient
+        // = 0.10 in calculator.js — gloves make up ~10% of hazardous bin volume).
+        const glove_bin_contribution = state.on.gloves ? (a.gloves.reduce / 100) * 0.10 : 0;
+        const reduceFrac = Math.min(1, a.bins.reduce / 100 + glove_bin_contribution);
+        const afterReduce = baseKg * (1 - reduceFrac);
+        const ws = a.bins.woodsafe / 100;
+        return afterReduce * (1 - ws * 0.80);
+      }
+      if (key === 'gloves') {
+        // Ported from calculator.js: Reduce (usage volume) and Replace (6g→3g,
+        // residual 0.5) combine multiplicatively so both effects compound.
+        const sw = a.gloves.switch4g / 100;
+        const r_replace = sw * (1 - 3 / 6);
+        const r_reduce = a.gloves.reduce / 100;
+        const glovesReduction = 1 - (1 - r_reduce) * (1 - r_replace);
+        return baseKg * (1 - glovesReduction);
+      }
+      // Pipettes/Tubes/Culture: no Reduce input exists in calculator.js yet for
+      // these — this reuses the same sequential reduce→replace pattern as bins
+      // (placeholder until real Reduce data/formula is decided for these 3).
+      if (key === 'pipettes') {
+        return baseKg * (1 - a.pipettes.biobased / 100);
+      }
+      if (key === 'tubes') {
+        return baseKg * (1 - a.tubes.biobased / 100);
+      }
+      if (key === 'culture') {
+        return baseKg * (1 - a.culture.biobased / 100);
+      }
 
-        <!-- Category breakdown -->
-        <div class="breakdown-table">
-          <div class="breakdown-header">
-            <span>Category</span>
-            <span style="text-align:right">Before</span>
-            <span style="text-align:right">After</span>
-            <span style="text-align:right">Saved</span>
-          </div>
-          <div id="breakdown-rows">
-            <!-- Populated by JS -->
-          </div>
-        </div>
+      // Healthcare — Gloves and Waste Bins reuse the exact same formulas as
+      // Lab's 'gloves'/'bins' (same physical product, same WoodSafe/glove-
+      // weight assumptions), just applied to the Healthcare baseKg split.
+      if (key === 'hc_bins') {
+        const reduceFrac = a.hc_bins.reduce / 100;
+        const afterReduce = baseKg * (1 - reduceFrac);
+        const ws = a.hc_bins.woodsafe / 100;
+        return afterReduce * (1 - ws * 0.80);
+      }
+      if (key === 'hc_gloves') {
+        const sw = a.hc_gloves.switch4g / 100;
+        const r_replace = sw * (1 - 3 / 6);
+        const r_reduce = a.hc_gloves.reduce / 100;
+        const glovesReduction = 1 - (1 - r_reduce) * (1 - r_replace);
+        return baseKg * (1 - glovesReduction);
+      }
+      // Aprons: no Replace/Reduce data exists yet — per your instruction,
+      // skipped entirely. Stays unchanged (before === after) until defined.
+      if (key === 'hc_aprons') {
+        return baseKg;
+      }
+      return baseKg;
+    }
 
-        <!-- CTA -->
-        <div class="cta-row">
-          <button class="btn-primary" onclick="downloadSummary()">⬇ Download Impact Summary</button>
-          <button class="btn-outline" onclick="restartTool()">↩ Recalculate</button>
-        </div>
+    function calcResults() {
+      let totalBase = 0, totalAfter = 0;
+      const details = {};
+      const activeCategories = getActiveCategories();
 
-      </div>
+      activeCategories.forEach(cat => {
+        const base = cat.baseKg; // always show base regardless of on/off
+        const after = state.on[cat.key] ? calcRemaining(cat.key, cat.baseKg) : cat.baseKg;
+        totalBase += base;
+        totalAfter += after;
+        details[cat.key] = { base, after, saved: base - after };
+      });
 
-    </div><!-- /panel-3 -->
+      const reductionPct = totalBase > 0 ? ((totalBase - totalAfter) / totalBase) * 100 : 0;
 
-  </div><!-- /main -->
+      // Cost model only exists for Lab — calculator.js's 0.07/0.19 cost-share
+      // weights were calibrated against Lab's Uppsala spend data specifically.
+      // Reusing them for Healthcare's different spend mix would be invented,
+      // not ported, so cost stays unmodeled there (costModeled: false).
+      let costPct = 0;
+      const costModeled = state.profile === 'lab';
+      if (costModeled) {
+        const binsCostChg = state.on.bins ? calcBinsCost(
+          state.actions.bins.woodsafe / 100, state.actions.bins.reduce / 100
+        ) : 0;
+        const glovesCostChg = state.on.gloves ? calcGlovesCost(
+          state.actions.gloves.switch4g / 100, state.actions.gloves.reduce / 100
+        ) : 0;
+        // Same category cost-weights calculator.js uses (bins 0.07, gloves 0.19)
+        costPct = (0.07 * binsCostChg + 0.19 * glovesCostChg) * 100;
+      }
 
-  <!-- ── Nav Footer ── -->
-  <div class="nav-footer" id="nav-footer">
-    <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← Back</button>
-    <button class="btn-next" id="btn-next" onclick="goNext()">
-      <span id="btn-next-label">See Your Actions</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-    </button>
-  </div>
+      return { totalBase, totalAfter, reductionPct, costPct, costModeled, details };
+    }
 
-  <!-- Confetti container -->
-  <div class="confetti-container" id="confetti"></div>
+    // Ported verbatim from calculator.js (Part 9.3 / 9.4)
+    // Negative = cost saving (cost went down), positive = cost increase
+    function calcBinsCost(bins_woodsafe, bins_reduce) {
+      const cost_from_reduce = -bins_reduce;
+      const cost_from_replace = (1 - bins_reduce) * bins_woodsafe * 0.5;
+      return (1 + cost_from_reduce) * (1 + cost_from_replace) - 1;
+    }
 
-</div><!-- /app -->
+    function calcGlovesCost(gloves_replace, gloves_reduce) {
+      const cost_from_reduce = -gloves_reduce;
+      const cost_from_replace = (1 - gloves_reduce) * gloves_replace * 0.05;
+      return (1 + cost_from_reduce) * (1 + cost_from_replace) - 1;
+    }
 
-<script>
-/* ═══════════════════════════════════════════════════════════
-   DATA — Derived from calculator.js baselines (reference only)
-   All values are the normalized 100 kg model proportions.
-═══════════════════════════════════════════════════════════ */
-const CATEGORIES = [
-  { key: 'bins',       label: 'Hazardous Waste Bins', icon: '🗑️', baseKg: 31.0, color: '#255c4d', detail: '50L / 25L / 12L / smaller',   ratio: 0.31, co2: 6 },
-  { key: 'gloves',     label: 'Gloves',               icon: '🧤', baseKg: 26.0, color: '#3F8A70', detail: 'Vinyl / latex / nitrile',      ratio: 0.26, co2: 8 },
-  { key: 'pipettes',   label: 'Pipette Tips',          icon: '🧪', baseKg: 20.0, color: '#5BA893', detail: 'Large / medium / small tips',  ratio: 0.20, co2: 7 },
-  { key: 'tubes',      label: 'Tubes',                 icon: '🔬', baseKg: 12.0, color: '#82C4AF', detail: 'Large & small tubes',          ratio: 0.12, co2: 7 },
-  { key: 'culture',    label: 'Cell Culture',          icon: '🦠', baseKg: 11.0, color: '#B2DECE', detail: 'Flasks, dishes, consumables',  ratio: 0.11, co2: 7 },
-];
+    /* ═══════════════════════════════════════════════════════════
+       STEP 1 — Category Cards & Donut
+    ═══════════════════════════════════════════════════════════ */
+    function renderStep1() {
+      const grid = document.getElementById('cat-grid');
+      grid.innerHTML = '';
+      const activeCategories = getActiveCategories();
 
-const INDUSTRY_AVG_REDUCTION = 18; // %
+      activeCategories.forEach(cat => {
+        const on = state.on[cat.key];
+        const card = document.createElement('div');
+        card.className = `cat-card ${on ? 'on' : ''}`;
+        card.style.setProperty('--cat-color', cat.color);
+        card.dataset.key = cat.key;
 
-/* ═══════════════════════════════════════════════════════════
-   STATE
-═══════════════════════════════════════════════════════════ */
-const state = {
-  step: 1,
-  on: { bins: true, gloves: true, pipettes: true, tubes: true, culture: true },
-  actions: {
-    bins:     { woodsafe: 70 },   // % WoodSafe adoption
-    gloves:   { switch4g: 50 },   // % switch to 4g gloves (lighter)
-    pipettes: { biobased: 50 },
-    tubes:    { biobased: 50 },
-    culture:  { biobased: 30 },
-  }
-};
-
-/* ═══════════════════════════════════════════════════════════
-   CALCULATION ENGINE (inline — derived from calculator.js)
-═══════════════════════════════════════════════════════════ */
-function calcRemaining(key, baseKg) {
-  const a = state.actions;
-  if (!state.on[key]) return baseKg; // unchanged if OFF
-
-  if (key === 'bins') {
-    // WoodSafe Bio80 reduces 80% per bin switched
-    const ws = a.bins.woodsafe / 100;
-    return baseKg * (1 - ws * 0.80);
-  }
-  if (key === 'gloves') {
-    // Switch 6g → ~4g gloves: residual 0.333 (4/6)
-    const sw = a.gloves.switch4g / 100;
-    const r_replace = sw * (1 - 4/6);
-    return baseKg * (1 - r_replace);
-  }
-  if (key === 'pipettes') {
-    return baseKg * (1 - (a.pipettes.biobased / 100) * 1.0);
-  }
-  if (key === 'tubes') {
-    return baseKg * (1 - (a.tubes.biobased / 100) * 1.0);
-  }
-  if (key === 'culture') {
-    return baseKg * (1 - (a.culture.biobased / 100) * 1.0);
-  }
-  return baseKg;
-}
-
-function calcResults() {
-  let totalBase = 0, totalAfter = 0;
-  const details = {};
-
-  CATEGORIES.forEach(cat => {
-    const base  = state.on[cat.key] ? cat.baseKg : cat.baseKg; // always show base
-    const after = state.on[cat.key] ? calcRemaining(cat.key, cat.baseKg) : cat.baseKg;
-    totalBase  += base;
-    totalAfter += after;
-    details[cat.key] = { base, after, saved: base - after };
-  });
-
-  const reductionPct = totalBase > 0 ? ((totalBase - totalAfter) / totalBase) * 100 : 0;
-
-  // Cost: bins WoodSafe slightly costs more, gloves reduction saves
-  const binsCostDelta = state.on.bins
-    ? (-(state.actions.bins.woodsafe / 100) * 0.07)   // WoodSafe premium ~7%
-    + ((state.actions.bins.woodsafe / 100) * 0.80 * 0.05) // waste handling saving
-    : 0;
-  const glovesCostDelta = state.on.gloves
-    ? -((state.actions.gloves.switch4g / 100) * (1 - 4/6)) * 0.19 // cost proportional
-    : 0;
-  const costPct = (binsCostDelta + glovesCostDelta) * 100;
-
-  return { totalBase, totalAfter, reductionPct, costPct, details };
-}
-
-/* ═══════════════════════════════════════════════════════════
-   STEP 1 — Category Cards & Donut
-═══════════════════════════════════════════════════════════ */
-function renderStep1() {
-  const grid = document.getElementById('cat-grid');
-  grid.innerHTML = '';
-
-  CATEGORIES.forEach(cat => {
-    const on = state.on[cat.key];
-    const card = document.createElement('div');
-    card.className = `cat-card ${on ? 'on' : ''}`;
-    card.style.setProperty('--cat-color', cat.color);
-    card.dataset.key = cat.key;
-
-    const totalOn = CATEGORIES.reduce((s, c) => s + (state.on[c.key] ? c.baseKg : 0), 0);
-    const pct = totalOn > 0 ? Math.round((cat.baseKg / totalOn) * 100) : 0;
-
-    card.innerHTML = `
-      <div class="cat-icon">${cat.icon}</div>
+        card.innerHTML = `
+      <div class="cat-icon">${catIconHtml(cat)}</div>
       <div class="cat-info">
         <div class="cat-name">${cat.label}</div>
         <div class="cat-detail">${cat.detail}</div>
       </div>
-      <div class="cat-share">${cat.baseKg} kg</div>
+      <div class="cat-share">${cat.baseKg}%</div>
       <div class="cat-toggle"></div>
     `;
 
-    card.addEventListener('click', () => {
-      state.on[cat.key] = !state.on[cat.key];
-      renderStep1();
-    });
+        card.addEventListener('click', () => {
+          state.on[cat.key] = !state.on[cat.key];
+          renderStep1();
+        });
 
-    grid.appendChild(card);
-  });
+        grid.appendChild(card);
+      });
 
-  renderDonut();
-}
+      renderDonut();
+    }
 
-function renderDonut() {
-  const r = 62, C = 2 * Math.PI * r;
-  const segs = document.getElementById('donut-segments');
-  const legend = document.getElementById('donut-legend');
+    function renderDonut() {
+      const r = 62, C = 2 * Math.PI * r;
+      const segs = document.getElementById('donut-segments');
+      const legend = document.getElementById('donut-legend');
+      const activeCategories = getActiveCategories();
 
-  const total = CATEGORIES.reduce((s, c) => s + (state.on[c.key] ? c.baseKg : 0), 0);
-  document.getElementById('donut-total').textContent = total.toFixed(0);
+      const total = activeCategories.reduce((s, c) => s + (state.on[c.key] ? c.baseKg : 0), 0);
+      document.getElementById('donut-total').textContent = total.toFixed(0) + '%';
 
-  segs.innerHTML = '';
-  legend.innerHTML = '';
+      segs.innerHTML = '';
+      legend.innerHTML = '';
 
-  let cumOffset = 0;
-  CATEGORIES.forEach(cat => {
-    if (!state.on[cat.key]) {
-      const legendRow = document.createElement('div');
-      legendRow.className = 'legend-row off';
-      legendRow.innerHTML = `
+      let cumOffset = 0;
+      activeCategories.forEach(cat => {
+        if (!state.on[cat.key]) {
+          const legendRow = document.createElement('div');
+          legendRow.className = 'legend-row off';
+          legendRow.innerHTML = `
         <div class="legend-dot" style="background:${cat.color}; opacity:0.35;"></div>
         <span class="legend-name">${cat.label}</span>
         <span class="legend-pct" style="opacity:0.35">OFF</span>
       `;
-      legend.appendChild(legendRow);
-      return;
-    }
+          legend.appendChild(legendRow);
+          return;
+        }
 
-    const fraction = total > 0 ? cat.baseKg / total : 0;
-    const segLen = fraction * C;
-    const gap = segLen > 0 ? 4 : 0;
-    const visLen = Math.max(0, segLen - gap);
+        const fraction = total > 0 ? cat.baseKg / total : 0;
+        const segLen = fraction * C;
+        const gap = segLen > 0 ? 4 : 0;
+        const visLen = Math.max(0, segLen - gap);
 
-    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    circle.setAttribute('cx', '80');
-    circle.setAttribute('cy', '80');
-    circle.setAttribute('r', String(r));
-    circle.setAttribute('fill', 'none');
-    circle.setAttribute('stroke', cat.color);
-    circle.setAttribute('stroke-width', '18');
-    circle.setAttribute('stroke-dasharray', `${visLen.toFixed(2)} ${(C - visLen).toFixed(2)}`);
-    circle.setAttribute('stroke-dashoffset', String(-cumOffset));
-    circle.style.transition = 'stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease';
-    segs.appendChild(circle);
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', '80');
+        circle.setAttribute('cy', '80');
+        circle.setAttribute('r', String(r));
+        circle.setAttribute('fill', 'none');
+        circle.setAttribute('stroke', cat.color);
+        circle.setAttribute('stroke-width', '18');
+        circle.setAttribute('stroke-dasharray', `${visLen.toFixed(2)} ${(C - visLen).toFixed(2)}`);
+        circle.setAttribute('stroke-dashoffset', String(-cumOffset));
+        circle.style.transition = 'stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease';
+        segs.appendChild(circle);
 
-    cumOffset += segLen;
+        cumOffset += segLen;
 
-    const pct = Math.round(fraction * 100);
-    const legendRow = document.createElement('div');
-    legendRow.className = 'legend-row';
-    legendRow.innerHTML = `
+        const pct = Math.round(fraction * 100);
+        const legendRow = document.createElement('div');
+        legendRow.className = 'legend-row';
+        legendRow.innerHTML = `
       <div class="legend-dot" style="background:${cat.color}"></div>
       <span class="legend-name">${cat.label}</span>
       <span class="legend-pct">${pct}%</span>
     `;
-    legend.appendChild(legendRow);
-  });
-}
-
-/* ═══════════════════════════════════════════════════════════
-   STEP 2 — Action Cards & Compare
-═══════════════════════════════════════════════════════════ */
-const ACTION_CONFIGS = {
-  bins: {
-    label: 'WoodSafe Bio80 Adoption',
-    tag: 'REPLACE',
-    tagClass: 'tag-replace',
-    description: 'What % of fossil-plastic bins do you switch to WoodSafe biocomposite?',
-    stateKey: 'woodsafe',
-    presets: [25, 50, 75, 100],
-    defaultVal: 70,
-    unit: '%'
-  },
-  gloves: {
-    label: 'Switch to 4g Gloves',
-    tag: 'REPLACE',
-    tagClass: 'tag-replace',
-    description: 'What % of your glove stock switches from 6g to 4g (lighter material)?',
-    stateKey: 'switch4g',
-    presets: [25, 50, 75, 100],
-    defaultVal: 50,
-    unit: '%'
-  },
-  pipettes: {
-    label: 'Biobased Pipette Tips',
-    tag: 'REPLACE',
-    tagClass: 'tag-replace',
-    description: 'What % of tips switch to biobased alternatives?',
-    stateKey: 'biobased',
-    presets: [25, 50, 75, 100],
-    defaultVal: 50,
-    unit: '%'
-  },
-  tubes: {
-    label: 'Biobased Tubes',
-    tag: 'REPLACE',
-    tagClass: 'tag-replace',
-    description: 'What % of tubes switch to biobased alternatives?',
-    stateKey: 'biobased',
-    presets: [25, 50, 75, 100],
-    defaultVal: 50,
-    unit: '%'
-  },
-  culture: {
-    label: 'Biobased Cell Culture Consumables',
-    tag: 'REPLACE',
-    tagClass: 'tag-replace',
-    description: 'What % of cell culture consumables switch to biobased alternatives?',
-    stateKey: 'biobased',
-    presets: [25, 50, 75, 100],
-    defaultVal: 30,
-    unit: '%'
-  }
-};
-
-function renderStep2() {
-  const container = document.getElementById('action-cards');
-  container.innerHTML = '';
-
-  const activeCats = CATEGORIES.filter(c => state.on[c.key]);
-
-  if (activeCats.length === 0) {
-    container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-soft);font-size:14px;">Go back and enable at least one product category.</div>`;
-    return;
-  }
-
-  activeCats.forEach(cat => {
-    const cfg = ACTION_CONFIGS[cat.key];
-    const currentVal = state.actions[cat.key][cfg.stateKey];
-
-    const card = document.createElement('div');
-    card.className = 'action-card';
-
-    const presetBtns = cfg.presets.map(p => {
-      const isActive = Math.abs(currentVal - p) < 1;
-      return `<button class="preset-btn ${isActive ? 'active' : ''}" 
-                data-cat="${cat.key}" data-val="${p}">${p}%</button>`;
-    }).join('');
-
-    card.innerHTML = `
-      <div class="action-card-header">
-        <div class="action-cat-dot" style="background:${cat.color}"></div>
-        <div class="action-cat-name">${cat.label}</div>
-        <span class="action-tag ${cfg.tagClass}">${cfg.tag}</span>
-      </div>
-      <div class="action-card-body">
-        <div class="action-row">
-          <div class="action-label-row">
-            <span class="action-label">${cfg.label}</span>
-            <span class="action-value-badge" id="val-${cat.key}">${currentVal}${cfg.unit}</span>
-          </div>
-          <input type="range" class="styled-range" 
-            min="0" max="100" step="5"
-            value="${currentVal}"
-            style="--progress: ${currentVal}%"
-            data-cat="${cat.key}" data-state="${cfg.stateKey}"
-            id="slider-${cat.key}" />
-          <div class="preset-row">${presetBtns}</div>
-        </div>
-      </div>
-    `;
-
-    container.appendChild(card);
-  });
-
-  // Wire up sliders
-  container.querySelectorAll('.styled-range').forEach(slider => {
-    slider.addEventListener('input', function () {
-      const cat = this.dataset.cat;
-      const key = this.dataset.state;
-      const val = parseInt(this.value);
-      state.actions[cat][key] = val;
-      this.style.setProperty('--progress', `${val}%`);
-
-      const badge = document.getElementById(`val-${cat}`);
-      if (badge) badge.textContent = `${val}%`;
-
-      // Update preset button active state
-      const presetBtns = container.querySelectorAll(`.preset-btn[data-cat="${cat}"]`);
-      presetBtns.forEach(btn => {
-        btn.classList.toggle('active', Math.abs(parseInt(btn.dataset.val) - val) < 1);
+        legend.appendChild(legendRow);
       });
+    }
 
-      renderCompare();
-    });
-  });
+    /* ═══════════════════════════════════════════════════════════
+       STEP 2 — Action Cards & Compare
+    ═══════════════════════════════════════════════════════════ */
+    // Levers are rendered as an accordion, collapsed by default. Only levers
+    // with a verified formula in calculator.js are included — Bins and Gloves
+    // carry both Reduce + Replace (matches calculator.js exactly, including
+    // the glove→bin coupling in calcRemaining). Pipettes/Tubes/Culture carry
+    // Replace only; their missing Reduce/Reuse action has no calculator.js
+    // data yet, so it's surfaced via `note` (see renderStep2) instead of
+    // invented. Healthcare Gloves/Bins reuse Lab's exact formulas.
+    const ACTION_CONFIGS = {
+      bins: {
+        levers: [
+          {
+            type: 'reduce', tag: 'REDUCE', tagClass: 'tag-reduce',
+            label: 'Reduce Bin Usage', stateKey: 'reduce',
+            description: 'What % less fossil-based bin volume do you use overall — through purchasing, sorting, and rightsizing?',
+            presets: [25, 50, 75, 100], unit: '%'
+          },
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'WoodSafe Adoption', stateKey: 'woodsafe',
+            description: 'What % of fossil-plastic bins do you switch to WoodSafe biocomposite?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      gloves: {
+        levers: [
+          {
+            type: 'reduce', tag: 'REDUCE', tagClass: 'tag-reduce',
+            label: 'Reduce Glove Usage', stateKey: 'reduce',
+            description: 'What % fewer gloves do you use overall — via technique/training and reuse in non-hazardous tasks?',
+            presets: [25, 50, 75, 100], unit: '%'
+          },
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'Switch to 3g Gloves', stateKey: 'switch4g',
+            description: 'What % of your glove stock switches from 6g to 3g (lighter material)?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      pipettes: {
+        // Reduce/Reuse have no formula in calculator.js for Pipettes yet — omitted
+        // rather than invented. Uppsala's "Optimization" data covers Bins only.
+        note: 'Reduce/Reuse actions for Pipette Tips are not yet modeled — no verified data from the analyst yet.',
+        levers: [
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'Biobased Pipette Tips', stateKey: 'biobased',
+            description: 'What % of tips switch to biobased alternatives?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      tubes: {
+        // Notes.txt/DATA_SPEC call for a REUSE action here (washing/autoclave
+        // cycles), not Reduce — but no cycle-count data exists yet either, so
+        // omitted rather than invented.
+        note: 'A Reuse action (washing/autoclave cycles) is planned for Tubes per the analyst notes, but no cycle data has been provided yet — not modeled.',
+        levers: [
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'Biobased Tubes', stateKey: 'biobased',
+            description: 'What % of tubes switch to biobased alternatives?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      culture: {
+        note: 'Reduce/Reuse actions for Cell Culture are not yet modeled — no verified data from the analyst yet.',
+        levers: [
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'Biobased Cell Culture Consumables', stateKey: 'biobased',
+            description: 'What % of cell culture consumables switch to biobased alternatives?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      // Healthcare — Gloves/Waste Bins mirror Lab's levers exactly (same
+      // formulas in calcRemaining, just a different baseKg split).
+      hc_gloves: {
+        levers: [
+          {
+            type: 'reduce', tag: 'REDUCE', tagClass: 'tag-reduce',
+            label: 'Reduce Glove Usage', stateKey: 'reduce',
+            description: 'What % fewer gloves do you use overall — via technique/training and reuse in non-hazardous tasks?',
+            presets: [25, 50, 75, 100], unit: '%'
+          },
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'Switch to 3g Gloves', stateKey: 'switch4g',
+            description: 'What % of your glove stock switches from 6g to 3g (lighter material)?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      hc_bins: {
+        levers: [
+          {
+            type: 'reduce', tag: 'REDUCE', tagClass: 'tag-reduce',
+            label: 'Reduce Bin Usage', stateKey: 'reduce',
+            description: 'What % less fossil-based bin volume do you use overall — through purchasing, sorting, and rightsizing?',
+            presets: [25, 50, 75, 100], unit: '%'
+          },
+          {
+            type: 'replace', tag: 'REPLACE', tagClass: 'tag-replace',
+            label: 'WoodSafe Adoption', stateKey: 'woodsafe',
+            description: 'What % of fossil-plastic waste bins do you switch to WoodSafe biocomposite?',
+            presets: [25, 50, 75, 100], unit: '%'
+          }
+        ]
+      },
+      // Aprons: no Replace/Reduce data exists yet — no levers, rendered as a
+      // plain "not defined" card in renderStep2 and left unchanged in calcs.
+      hc_aprons: { levers: [] }
+    };
 
-  // Wire up preset buttons
-  container.querySelectorAll('.preset-btn').forEach(btn => {
-    btn.addEventListener('click', function () {
-      const cat = this.dataset.cat;
-      const val = parseInt(this.dataset.val);
-      const cfg = ACTION_CONFIGS[cat];
-      state.actions[cat][cfg.stateKey] = val;
+    function renderStep2() {
+      const container = document.getElementById('action-cards');
+      container.innerHTML = '';
 
-      const slider = document.getElementById(`slider-${cat}`);
-      if (slider) {
-        slider.value = val;
-        slider.style.setProperty('--progress', `${val}%`);
+      const activeCats = getActiveCategories().filter(c => state.on[c.key]);
+
+      if (activeCats.length === 0) {
+        container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-soft);font-size:14px;">Go back and enable at least one product category.</div>`;
+        return;
       }
 
-      const badge = document.getElementById(`val-${cat}`);
-      if (badge) badge.textContent = `${val}%`;
+      activeCats.forEach(cat => {
+        const cfg = ACTION_CONFIGS[cat.key];
+        const card = document.createElement('div');
+        card.className = 'action-card';
 
-      const presetBtns = container.querySelectorAll(`.preset-btn[data-cat="${cat}"]`);
-      presetBtns.forEach(b => b.classList.toggle('active', b === this));
+        // No Replace/Reduce data defined for this category yet (e.g. Aprons) —
+        // show a plain notice instead of levers. Nothing computed for it.
+        if (!cfg || cfg.levers.length === 0) {
+          card.innerHTML = `
+      <div class="action-card-header">
+        <div class="action-cat-icon">${catIconHtml(cat)}</div>
+        <div class="action-cat-name">${cat.label}</div>
+      </div>
+      <div class="action-card-body">
+        <div style="font-size:12px;color:var(--text-soft);line-height:1.6;">No Replace/Reduce actions defined yet for ${cat.label} — it stays unchanged in your results.</div>
+      </div>
+    `;
+          container.appendChild(card);
+          return;
+        }
+
+        const leversHtml = cfg.levers.map(lever => {
+          const currentVal = state.actions[cat.key][lever.stateKey];
+
+          const caption = lever.type === 'reduce'
+            ? `<div class="lever-caption" id="caption-${cat.key}-${lever.stateKey}">→ ${100 - currentVal}% of today's usage remains</div>`
+            : '';
+
+          // Header (tag, label, scrub field, chevron) is always visible; the
+          // description/caption live in the collapsible body, closed by default.
+          return `
+            <div class="lever-row">
+              <div class="lever-header">
+                <span class="action-tag ${lever.tagClass}">${lever.tag}</span>
+                <span class="lever-label">${lever.label}</span>
+                <div class="scrub-field" tabindex="0" role="spinbutton"
+                  aria-label="${lever.label}" aria-valuenow="${currentVal}" aria-valuemin="0" aria-valuemax="100"
+                  data-cat="${cat.key}" data-lever="${lever.stateKey}" data-min="0" data-max="100" data-unit="${lever.unit}"
+                  id="scrub-${cat.key}-${lever.stateKey}">${scrubDisplayHtml(currentVal, lever.unit)}</div>
+                <svg class="lever-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+              <div class="lever-body">
+                <div class="lever-desc">${lever.description}</div>
+                ${caption}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Some categories have partial 4R coverage — one verified lever plus
+        // a gap (e.g. Pipettes/Culture missing Reduce, Tubes missing Reuse).
+        // Surface that gap the same way a fully-undefined category (Aprons) is
+        // surfaced, instead of letting the missing action pass silently.
+        const noteHtml = cfg.note
+          ? `<div style="padding:10px 16px 14px;font-size:11.5px;color:var(--text-soft);line-height:1.5;border-top:1px solid var(--border);">⚠️ ${cfg.note}</div>`
+          : '';
+
+        card.innerHTML = `
+      <div class="action-card-header">
+        <div class="action-cat-icon"><img src="${cat.icon}" alt="" /></div>
+        <div class="action-cat-name">${cat.label}</div>
+      </div>
+      <div class="action-card-body action-card-body--levers">
+        ${leversHtml}
+      </div>
+      ${noteHtml}
+    `;
+
+        container.appendChild(card);
+      });
+
+      // Toggle accordion open/closed — ignore clicks that originate inside
+      // the scrub field, which handles its own click (edit) vs drag (scrub).
+      container.querySelectorAll('.lever-header').forEach(header => {
+        header.addEventListener('click', e => {
+          if (e.target.closest('.scrub-field')) return;
+          header.closest('.lever-row').classList.toggle('open');
+        });
+      });
+
+      initScrubFields(container);
+      const firstField = container.querySelector('.scrub-field');
+      maybePlayScrubHint(firstField);
+      maybeShowScrubTip(firstField);
+      renderCompare();
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SCRUB FIELD — Final Cut-style numeric control: click-and-hold
+       then drag vertically to change the value, or click without
+       dragging to type an exact number. Replaces slider + presets.
+    ═══════════════════════════════════════════════════════════ */
+    const SCRUB_PX_PER_UNIT = 4; // px of vertical drag per 1% change
+    const SCRUB_DRAG_THRESHOLD = 3; // px before a click becomes a drag
+
+    // Shared markup for a pill's resting (non-editing) state: the number +
+    // unit, plus a faint up/down caret pair signaling "drag me vertically".
+    function scrubDisplayHtml(val, unit) {
+      const caret = dir => dir === 'up'
+        ? '<path d="M1 3.2L3.5 0.8L6 3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '<path d="M1 0.8L3.5 3.2L6 0.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      return `<span class="scrub-text"><span class="scrub-value">${val}</span><span class="scrub-unit">${unit}</span></span>` +
+        `<span class="scrub-carets" aria-hidden="true">` +
+        `<svg width="7" height="4" viewBox="0 0 7 4" fill="none">${caret('up')}</svg>` +
+        `<svg width="7" height="4" viewBox="0 0 7 4" fill="none">${caret('down')}</svg>` +
+        `</span>`;
+    }
+
+    // Plays a one-time "bob" on the first scrub field the first time Step 2
+    // is shown in a session — teaches the drag gesture, never repeats.
+    let scrubHintPlayed = false;
+    function maybePlayScrubHint(first) {
+      if (scrubHintPlayed || !first) return;
+      scrubHintPlayed = true;
+      setTimeout(() => {
+        first.classList.add('scrub-hint');
+        first.addEventListener('animationend', () => first.classList.remove('scrub-hint'), { once: true });
+      }, 550);
+    }
+
+    // Small translucent tooltip pinned directly above the first scrub field.
+    // Appended to <body> (not the field's card) so .action-card's
+    // overflow:hidden can't clip it, and positioned from the field's actual
+    // bounding box so it tracks precisely regardless of layout changes.
+    // Persists until the user's first real change on any scrub field (drag,
+    // typed edit, or keyboard nudge) across any visit to Step 2, then fades
+    // out for good.
+    let scrubTipDismissed = false;
+    let scrubTipEl = null;
+    let scrubTipTargetField = null;
+
+    function positionScrubTip() {
+      if (!scrubTipEl || !scrubTipTargetField || !document.body.contains(scrubTipTargetField)) return;
+      const rect = scrubTipTargetField.getBoundingClientRect();
+      scrubTipEl.style.left = `${rect.left + rect.width / 2 + window.scrollX}px`;
+      scrubTipEl.style.top = `${rect.top + window.scrollY}px`;
+    }
+
+    function maybeShowScrubTip(field) {
+      if (scrubTipDismissed || !field) return;
+      scrubTipTargetField = field;
+      if (!scrubTipEl) {
+        scrubTipEl = document.createElement('div');
+        scrubTipEl.className = 'scrub-tip-float';
+        scrubTipEl.textContent = 'Drag to adjust, or click to type';
+        document.body.appendChild(scrubTipEl);
+        window.addEventListener('resize', positionScrubTip);
+        positionScrubTip();
+        // Double rAF: paint at opacity 0 first, then transition to visible.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (scrubTipEl) scrubTipEl.classList.add('visible');
+        }));
+      } else {
+        requestAnimationFrame(positionScrubTip);
+      }
+    }
+
+    function dismissScrubTip() {
+      if (scrubTipDismissed) return;
+      scrubTipDismissed = true;
+      scrubTipTargetField = null;
+      if (!scrubTipEl) return;
+      const el = scrubTipEl;
+      scrubTipEl = null;
+      if (el.classList.contains('visible')) {
+        el.classList.remove('visible');
+        el.addEventListener('transitionend', () => el.remove(), { once: true });
+      } else {
+        el.remove();
+      }
+    }
+
+    function commitScrubValue(field, rawVal) {
+      dismissScrubTip();
+      const cat = field.dataset.cat;
+      const key = field.dataset.lever;
+      const min = parseInt(field.dataset.min, 10);
+      const max = parseInt(field.dataset.max, 10);
+      const val = Math.max(min, Math.min(max, Math.round(rawVal)));
+
+      state.actions[cat][key] = val;
+      field.setAttribute('aria-valuenow', val);
+      const valueEl = field.querySelector('.scrub-value');
+      if (valueEl) valueEl.textContent = val;
+
+      const caption = document.getElementById(`caption-${cat}-${key}`);
+      if (caption) caption.textContent = `→ ${100 - val}% of today's usage remains`;
 
       renderCompare();
-    });
-  });
+      return val;
+    }
 
-  renderCompare();
-}
+    function enterScrubEditMode(field) {
+      if (field.classList.contains('editing')) return;
+      dismissScrubTip();
+      const cat = field.dataset.cat, key = field.dataset.lever;
+      const current = state.actions[cat][key];
+      const unit = field.dataset.unit || '';
 
-function renderCompare() {
-  const bars = document.getElementById('compare-bars');
-  bars.innerHTML = '';
+      field.classList.add('editing');
+      field.innerHTML = `<input type="text" inputmode="numeric" class="scrub-input" value="${current}" />${unit ? `<span class="scrub-unit">${unit}</span>` : ''}`;
+      const input = field.querySelector('.scrub-input');
+      input.focus();
+      input.select();
 
-  const results = calcResults();
+      let settled = false;
+      const finish = (commit) => {
+        if (settled) return;
+        settled = true;
+        const parsed = parseInt(input.value, 10);
+        const val = commit ? commitScrubValue(field, isNaN(parsed) ? current : parsed) : current;
+        field.classList.remove('editing');
+        field.innerHTML = scrubDisplayHtml(val, field.dataset.unit || '');
+      };
 
-  CATEGORIES.filter(c => state.on[c.key]).forEach(cat => {
-    const d = results.details[cat.key];
-    const maxKg = Math.max(...CATEGORIES.map(c => c.baseKg));
-    const beforePct = (d.base / maxKg) * 100;
-    const afterPct = (d.after / maxKg) * 100;
+      input.addEventListener('blur', () => finish(true));
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+        else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+      });
+    }
 
-    const row = document.createElement('div');
-    row.className = 'compare-bar-row';
-    row.innerHTML = `
+    function wireScrubField(field) {
+      const cat = field.dataset.cat, key = field.dataset.lever;
+
+      field.addEventListener('mousedown', e => {
+        if (field.classList.contains('editing')) return;
+        e.preventDefault();
+        const startY = e.clientY;
+        const startVal = state.actions[cat][key];
+        let dragging = false;
+
+        const onMove = me => {
+          const deltaY = startY - me.clientY;
+          if (!dragging && Math.abs(deltaY) > SCRUB_DRAG_THRESHOLD) {
+            dragging = true;
+            field.classList.add('scrubbing');
+            document.body.classList.add('scrub-active');
+          }
+          if (dragging) commitScrubValue(field, startVal + deltaY / SCRUB_PX_PER_UNIT);
+        };
+
+        const onUp = () => {
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+          field.classList.remove('scrubbing');
+          document.body.classList.remove('scrub-active');
+          if (!dragging) enterScrubEditMode(field);
+        };
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+
+      field.addEventListener('touchstart', e => {
+        if (field.classList.contains('editing')) return;
+        const startY = e.touches[0].clientY;
+        const startVal = state.actions[cat][key];
+        let dragging = false;
+
+        const onMove = te => {
+          const deltaY = startY - te.touches[0].clientY;
+          if (!dragging && Math.abs(deltaY) > SCRUB_DRAG_THRESHOLD) {
+            dragging = true;
+            field.classList.add('scrubbing');
+          }
+          if (dragging) {
+            te.preventDefault();
+            commitScrubValue(field, startVal + deltaY / SCRUB_PX_PER_UNIT);
+          }
+        };
+
+        const onEnd = () => {
+          document.removeEventListener('touchmove', onMove);
+          document.removeEventListener('touchend', onEnd);
+          field.classList.remove('scrubbing');
+          if (!dragging) enterScrubEditMode(field);
+        };
+
+        document.addEventListener('touchmove', onMove, { passive: false });
+        document.addEventListener('touchend', onEnd);
+      }, { passive: true });
+
+      field.addEventListener('keydown', e => {
+        if (field.classList.contains('editing')) return;
+        if (e.key === 'ArrowUp') { e.preventDefault(); commitScrubValue(field, state.actions[cat][key] + 1); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); commitScrubValue(field, state.actions[cat][key] - 1); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterScrubEditMode(field); }
+      });
+    }
+
+    function initScrubFields(container) {
+      container.querySelectorAll('.scrub-field').forEach(wireScrubField);
+    }
+
+    function renderCompare() {
+      const bars = document.getElementById('compare-bars');
+      bars.innerHTML = '';
+
+      const results = calcResults();
+      const activeCategories = getActiveCategories();
+
+      activeCategories.filter(c => state.on[c.key]).forEach(cat => {
+        const d = results.details[cat.key];
+        const maxKg = Math.max(...activeCategories.map(c => c.baseKg));
+        const beforePct = (d.base / maxKg) * 100;
+        const afterPct = (d.after / maxKg) * 100;
+
+        const row = document.createElement('div');
+        row.className = 'compare-bar-row';
+        row.innerHTML = `
       <div class="compare-bar-label">
         <span style="display:flex;align-items:center;gap:5px">
           <span style="width:8px;height:8px;border-radius:50%;background:${cat.color};display:inline-block;flex-shrink:0"></span>
           ${cat.label}
         </span>
-        <span style="color:var(--light-green);font-weight:700">${d.saved > 0.05 ? '−' + d.saved.toFixed(1) + ' kg' : 'unchanged'}</span>
+        <span style="color:var(--light-green);font-weight:700">${d.saved > 0.05 ? '−' + d.saved.toFixed(1) + '%' : 'unchanged'}</span>
       </div>
       <div class="compare-bar-track">
         <div class="compare-bar-fill" style="width:${beforePct.toFixed(1)}%;background:${cat.color};opacity:0.25"></div>
         <div class="compare-bar-after" style="width:${afterPct.toFixed(1)}%;background:${cat.color};left:0;position:absolute;opacity:0.85"></div>
       </div>
     `;
-    bars.appendChild(row);
-  });
+        bars.appendChild(row);
+      });
 
-  document.getElementById('compare-before').textContent = results.totalBase.toFixed(1);
-  document.getElementById('compare-after').textContent = results.totalAfter.toFixed(1);
-}
+      document.getElementById('compare-before').textContent = results.totalBase.toFixed(1) + '%';
+      document.getElementById('compare-after').textContent = results.totalAfter.toFixed(1) + '%';
 
-/* ═══════════════════════════════════════════════════════════
-   STEP 3 — Impact Results
-═══════════════════════════════════════════════════════════ */
-function renderStep3() {
-  const results = calcResults();
-  const pct = results.reductionPct;
-
-  // Animate the headline numbers
-  animateNumber('impact-plastic', 0, -pct, 1, '%', '−');
-  animateNumber('impact-cost', 0, results.costPct, 1, '%', results.costPct <= 0 ? '−' : '+');
-
-  // Benchmark
-  const benchFill = document.getElementById('benchmark-fill');
-  const benchDesc = document.getElementById('benchmark-desc');
-  const benchAvg = document.getElementById('benchmark-avg');
-
-  setTimeout(() => {
-    benchFill.style.width = `${Math.min(100, pct).toFixed(1)}%`;
-    benchAvg.style.left = `${INDUSTRY_AVG_REDUCTION}%`;
-    benchAvg.setAttribute('data-label', `Avg ${INDUSTRY_AVG_REDUCTION}%`);
-
-    if (pct >= INDUSTRY_AVG_REDUCTION) {
-      benchDesc.innerHTML = `🎉 You're achieving <strong>${pct.toFixed(1)}%</strong> reduction — above the industry average of ${INDUSTRY_AVG_REDUCTION}%. That puts you in the top quartile of labs taking meaningful action.`;
-    } else {
-      benchDesc.innerHTML = `You're at <strong>${pct.toFixed(1)}%</strong> reduction. Labs taking similar actions typically reach <strong>${INDUSTRY_AVG_REDUCTION}–24%</strong>. Increasing your WoodSafe adoption is the fastest way to close the gap.`;
+      updatePieHighlights(results);
     }
-  }, 200);
 
-  // Milestone badge
-  const badge = document.getElementById('milestone-badge');
-  const milestoneText = document.getElementById('milestone-text');
-  badge.classList.remove('visible');
+    /* ═══════════════════════════════════════════════════════════
+       STEP 2b — Reduction rings (spotlight row + sidebar pair)
+       Two placements sharing one ring component, so both can be
+       compared live. Rings persist across renderCompare() calls —
+       only their stroke-dashoffset/value updates on each slider
+       tick, matching the instant-feedback pattern the bar chart
+       and compare totals already use.
+    ═══════════════════════════════════════════════════════════ */
+    function buildRingSVG(id, size, stroke, color) {
+      const r = (size - stroke) / 2;
+      const c = 2 * Math.PI * r;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+          <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e3ede9" stroke-width="${stroke}" />
+          <circle id="${id}" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}"
+            stroke-width="${stroke}" stroke-linecap="round"
+            stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${c.toFixed(2)}"
+            transform="rotate(-90 ${size / 2} ${size / 2})"
+            style="transition: stroke-dashoffset .7s cubic-bezier(.34,1.56,.64,1)" />
+        </svg>`;
+    }
 
-  let badgeText = '';
-  let showBadge = false;
+    function buildSpotlightCard(it, size, stroke) {
+      return `
+        <div class="pie-card">
+          <div class="pie-ring-wrap" style="width:${size}px;height:${size}px">
+            ${buildRingSVG(it.id, size, stroke, it.color)}
+            <div class="pie-ring-center"><div class="pie-ring-val" id="${it.id}-val">0%</div></div>
+          </div>
+          <div class="pie-card-body">
+            <div class="pie-card-title">${it.title}</div>
+            <div class="pie-card-sub" id="${it.id}-sub">${it.sub || ''}</div>
+          </div>
+        </div>`;
+    }
 
-  if (pct >= 50) {
-    badgeText = '🏆 Exceptional — You\'re in the top 5% of labs by plastic reduction';
-    showBadge = true;
-    triggerConfetti();
-  } else if (pct >= 25) {
-    badgeText = '⭐ You\'re in the top 25% of labs taking action';
-    showBadge = true;
-  } else if (pct >= 10) {
-    badgeText = '✅ Great start — you\'ve passed the 10% threshold';
-    showBadge = true;
-  }
+    function buildSidebarPie(it, size, stroke) {
+      return `
+        <div class="sidebar-pie">
+          <div class="pie-ring-wrap" style="width:${size}px;height:${size}px">
+            ${buildRingSVG(it.id, size, stroke, it.color)}
+            <div class="pie-ring-center"><div class="pie-ring-val" id="${it.id}-val" style="font-size:13px">0%</div></div>
+          </div>
+          <div class="sidebar-pie-title">${it.title}</div>
+        </div>`;
+    }
 
-  if (showBadge) {
-    milestoneText.textContent = badgeText.replace(/^[^\s]+\s/, '');
-    badge.innerHTML = `<span class="milestone-star">${badgeText.split(' ')[0]}</span><span>${badgeText.replace(/^[^\s]+\s/, '')}</span>`;
-    setTimeout(() => badge.classList.add('visible'), 400);
-  }
+    function applyRingValues(items, variant) {
+      items.forEach(it => {
+        const circle = document.getElementById(it.id);
+        if (!circle) return;
+        const r = circle.r.baseVal.value;
+        const c = 2 * Math.PI * r;
+        const clamped = Math.max(0, Math.min(100, it.pct));
+        circle.style.strokeDashoffset = (c * (1 - clamped / 100)).toFixed(2);
 
-  // Breakdown table
-  const tbody = document.getElementById('breakdown-rows');
-  tbody.innerHTML = '';
+        const valEl = document.getElementById(`${it.id}-val`);
+        if (valEl) valEl.textContent = (clamped > 0.05 ? '−' : '') + clamped.toFixed(0) + '%';
 
-  CATEGORIES.forEach(cat => {
-    const on = state.on[cat.key];
-    const d = results.details[cat.key];
-    const savedPct = d.base > 0 ? (d.saved / d.base * 100).toFixed(0) : 0;
+        const subEl = document.getElementById(`${it.id}-sub`);
+        if (subEl && it.sub != null) subEl.textContent = it.sub;
 
-    const row = document.createElement('div');
-    row.className = 'breakdown-row';
-    row.style.opacity = on ? '1' : '0.4';
-    row.innerHTML = `
+        const card = circle.closest(variant === 'spotlight' ? '.pie-card' : '.sidebar-pie');
+        if (card) card.classList.toggle('pie-muted', !!it.muted);
+      });
+    }
+
+    function mountOrUpdateRing({ containerId, size, stroke, items, variant }) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const needsMount = !document.getElementById(items[0].id);
+
+      if (needsMount) {
+        container.innerHTML = items.map(it => variant === 'spotlight'
+          ? buildSpotlightCard(it, size, stroke)
+          : buildSidebarPie(it, size, stroke)
+        ).join('');
+        // Double rAF so the browser paints the empty ring first, then
+        // transitions to the target value — a one-time "grow in" on mount.
+        requestAnimationFrame(() => requestAnimationFrame(() => applyRingValues(items, variant)));
+      } else {
+        applyRingValues(items, variant);
+      }
+    }
+
+    function updatePieHighlights(results) {
+      const activeCategories = getActiveCategories();
+      const glovesCat = activeCategories.find(c => c.label === 'Gloves');
+      const glovesOn = glovesCat ? state.on[glovesCat.key] : false;
+      const gd = glovesCat ? results.details[glovesCat.key] : null;
+      const glovesPct = (gd && glovesOn && gd.base > 0) ? (gd.saved / gd.base) * 100 : 0;
+      const glovesColor = glovesCat ? glovesCat.color : '#3F8A70';
+      const totalPct = results.reductionPct;
+
+      mountOrUpdateRing({
+        containerId: 'sidebar-pies',
+        size: 58, stroke: 7,
+        variant: 'sidebar',
+        items: [
+          { id: 'ring-side-gloves', color: glovesColor, pct: glovesPct, title: 'Gloves', muted: !glovesOn },
+          { id: 'ring-side-total', color: '#2F6B57', pct: totalPct, title: 'Total', muted: false },
+        ],
+      });
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       STEP 3 — Impact Results
+    ═══════════════════════════════════════════════════════════ */
+    function renderStep3() {
+      const results = calcResults();
+      const pct = results.reductionPct;
+
+      // Animate the headline numbers
+      animateNumber('impact-plastic', 0, -pct, 1, '%', '−');
+
+      const costDescEl = document.getElementById('impact-cost-desc');
+      if (results.costModeled) {
+        // costPct is negative = cost saving, positive = cost increase (calculator.js
+        // convention) — so '−' prefix on a negative value correctly reads as "cost went down".
+        animateNumber('impact-cost', 0, results.costPct, 1, '%', results.costPct <= 0 ? '−' : '+');
+        if (costDescEl) costDescEl.textContent = 'estimated net impact on total spend';
+      } else {
+        // No cost-share weighting exists for this profile yet — show honestly
+        // rather than implying "0% cost impact".
+        document.getElementById('impact-cost').textContent = '—';
+        if (costDescEl) costDescEl.textContent = 'not modeled yet for this profile';
+      }
+
+      // Benchmark
+      const benchFill = document.getElementById('benchmark-fill');
+      const benchDesc = document.getElementById('benchmark-desc');
+      const benchAvg = document.getElementById('benchmark-avg');
+
+      setTimeout(() => {
+        benchFill.style.width = `${Math.min(100, pct).toFixed(1)}%`;
+        benchAvg.style.left = `${INDUSTRY_AVG_REDUCTION}%`;
+        benchAvg.setAttribute('data-label', `Avg ${INDUSTRY_AVG_REDUCTION}%`);
+
+        if (pct >= INDUSTRY_AVG_REDUCTION) {
+          benchDesc.innerHTML = `🎉 You're achieving <strong>${pct.toFixed(1)}%</strong> reduction — above the industry average of ${INDUSTRY_AVG_REDUCTION}%. That puts you in the top quartile of facilities taking meaningful action.`;
+        } else {
+          benchDesc.innerHTML = `You're at <strong>${pct.toFixed(1)}%</strong> reduction. Facilities taking similar actions typically reach <strong>${INDUSTRY_AVG_REDUCTION}–24%</strong>. Increasing your WoodSafe adoption is the fastest way to close the gap.`;
+        }
+      }, 200);
+
+      // Milestone badge
+      const badge = document.getElementById('milestone-badge');
+      const milestoneText = document.getElementById('milestone-text');
+      badge.classList.remove('visible');
+
+      let badgeText = '';
+      let showBadge = false;
+
+      if (pct >= 50) {
+        badgeText = '🏆 Exceptional — You\'re in the top 5% of facilities by plastic reduction';
+        showBadge = true;
+        triggerConfetti();
+      } else if (pct >= 25) {
+        badgeText = '⭐ You\'re in the top 25% of facilities taking action';
+        showBadge = true;
+      } else if (pct >= 10) {
+        badgeText = '✅ Great start — you\'ve passed the 10% threshold';
+        showBadge = true;
+      }
+
+      if (showBadge) {
+        // Update the star + text spans in place — never replace badge.innerHTML,
+        // that would destroy the #milestone-text element (it has no id once
+        // regenerated), breaking every render of this step after the first.
+        const starEl = badge.querySelector('.milestone-star');
+        if (starEl) starEl.textContent = badgeText.split(' ')[0];
+        milestoneText.textContent = badgeText.replace(/^[^\s]+\s/, '');
+        setTimeout(() => badge.classList.add('visible'), 400);
+      }
+
+      // Breakdown table
+      const tbody = document.getElementById('breakdown-rows');
+      tbody.innerHTML = '';
+
+      getActiveCategories().forEach(cat => {
+        const on = state.on[cat.key];
+        const d = results.details[cat.key];
+        const savedPct = d.base > 0 ? (d.saved / d.base * 100).toFixed(0) : 0;
+
+        const row = document.createElement('div');
+        row.className = 'breakdown-row';
+        row.style.opacity = on ? '1' : '0.4';
+        row.innerHTML = `
       <div class="br-cat">
-        <div class="br-dot" style="background:${cat.color}"></div>
+        ${catIconHtml(cat, 'br-icon')}
         ${cat.label}
         ${!on ? '<span style="font-size:10px;color:var(--text-soft)">(OFF)</span>' : ''}
       </div>
@@ -1756,53 +2826,53 @@ function renderStep3() {
       <div class="br-num">${d.after.toFixed(1)}</div>
       <div class="br-change">${d.saved > 0.05 ? '−' + d.saved.toFixed(1) : '—'}</div>
     `;
-    tbody.appendChild(row);
-  });
+        tbody.appendChild(row);
+      });
 
-  // Total row
-  const totalRow = document.createElement('div');
-  totalRow.className = 'breakdown-row';
-  totalRow.style.borderTop = '2px solid var(--border)';
-  totalRow.style.fontWeight = '700';
-  const totalSaved = results.totalBase - results.totalAfter;
-  totalRow.innerHTML = `
+      // Total row
+      const totalRow = document.createElement('div');
+      totalRow.className = 'breakdown-row';
+      totalRow.style.borderTop = '2px solid var(--border)';
+      totalRow.style.fontWeight = '700';
+      const totalSaved = results.totalBase - results.totalAfter;
+      totalRow.innerHTML = `
     <div class="br-cat" style="font-weight:800">Total</div>
     <div class="br-num" style="font-weight:800">${results.totalBase.toFixed(1)}</div>
     <div class="br-num" style="font-weight:800">${results.totalAfter.toFixed(1)}</div>
     <div class="br-change" style="font-size:14px;font-weight:800">−${totalSaved.toFixed(1)}</div>
   `;
-  tbody.appendChild(totalRow);
-}
+      tbody.appendChild(totalRow);
+    }
 
-/* ═══════════════════════════════════════════════════════════
-   ANIMATION HELPERS
-═══════════════════════════════════════════════════════════ */
-function animateNumber(id, from, to, decimals, suffix, prefix = '') {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const duration = 1200;
-  const start = performance.now();
+    /* ═══════════════════════════════════════════════════════════
+       ANIMATION HELPERS
+    ═══════════════════════════════════════════════════════════ */
+    function animateNumber(id, from, to, decimals, suffix, prefix = '') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const duration = 1200;
+      const start = performance.now();
 
-  function step(now) {
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    const val = from + (to - from) * eased;
-    el.textContent = `${prefix}${Math.abs(val).toFixed(decimals)}${suffix}`;
-    if (t < 1) requestAnimationFrame(step);
-  }
+      function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = from + (to - from) * eased;
+        el.textContent = `${prefix}${Math.abs(val).toFixed(decimals)}${suffix}`;
+        if (t < 1) requestAnimationFrame(step);
+      }
 
-  requestAnimationFrame(step);
-}
+      requestAnimationFrame(step);
+    }
 
-function triggerConfetti() {
-  const container = document.getElementById('confetti');
-  container.innerHTML = '';
-  const colors = ['#255c4d', '#3F8A70', '#5BA893', '#82C4AF', '#E7F2EE', '#ffffff'];
+    function triggerConfetti() {
+      const container = document.getElementById('confetti');
+      container.innerHTML = '';
+      const colors = ['#255c4d', '#3F8A70', '#5BA893', '#82C4AF', '#E7F2EE', '#ffffff'];
 
-  for (let i = 0; i < 60; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-    piece.style.cssText = `
+      for (let i = 0; i < 60; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.cssText = `
       left: ${Math.random() * 100}%;
       top: -20px;
       background: ${colors[Math.floor(Math.random() * colors.length)]};
@@ -1813,146 +2883,189 @@ function triggerConfetti() {
       height: ${6 + Math.random() * 8}px;
       border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
     `;
-    container.appendChild(piece);
-  }
+        container.appendChild(piece);
+      }
 
-  setTimeout(() => { container.innerHTML = ''; }, 3000);
-}
+      setTimeout(() => { container.innerHTML = ''; }, 3000);
+    }
 
-/* ═══════════════════════════════════════════════════════════
-   NAVIGATION
-═══════════════════════════════════════════════════════════ */
-function showStep(n) {
-  const panels = document.querySelectorAll('.step-panel');
-  panels.forEach(p => {
-    p.classList.remove('active', 'visible');
-  });
+    /* ═══════════════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════════════ */
+    function showStep(n) {
+      const panels = document.querySelectorAll('.step-panel');
+      panels.forEach(p => {
+        p.classList.remove('active', 'visible');
+      });
 
-  const target = document.getElementById(`panel-${n}`);
-  target.classList.add('active');
+      const target = document.getElementById(`panel-${n}`);
+      target.classList.add('active');
 
-  // Render content for the step
-  if (n === 1) renderStep1();
-  else if (n === 2) renderStep2();
-  else if (n === 3) renderStep3();
+      // Render content for the step
+      if (n === 1) renderStep1();
+      else if (n === 2) renderStep2();
+      else if (n === 3) renderStep3();
 
-  // Trigger transition
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      target.classList.add('visible');
+      // Rotate the relevant tip card, stop the one we're leaving
+      stopTips(1);
+      stopTips(2);
+      startTips(n);
+
+      // Trigger transition
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          target.classList.add('visible');
+        });
+      });
+
+      // Update stepper
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById(`step-indicator-${i}`);
+        ind.classList.remove('active', 'done');
+        if (i < n) ind.classList.add('done');
+        else if (i === n) ind.classList.add('active');
+      }
+
+      // Update nav buttons
+      const btnBack = document.getElementById('btn-back');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+
+      btnBack.style.display = n > 1 ? 'block' : 'none';
+
+      if (n === 3) {
+        btnNext.style.display = 'none';
+      } else {
+        btnNext.style.display = 'flex';
+        btnNextLabel.textContent = n === 1 ? 'See Your Actions' : 'See Your Impact';
+        btnNext.disabled = false;
+      }
+
+      state.step = n;
+      maxStepReached = Math.max(maxStepReached, n);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goNext() {
+      if (state.step < 3) showStep(state.step + 1);
+    }
+
+    function goBack() {
+      if (state.step > 1) showStep(state.step - 1);
+    }
+
+    function restartTool() {
+      // Reset state
+      state.profile = 'lab';
+      document.querySelectorAll('.profile-btn').forEach(b => b.classList.toggle('active', b.dataset.profile === 'lab'));
+      CATEGORIES.forEach(c => { state.on[c.key] = true; });
+      HEALTHCARE_CATEGORIES.forEach(c => { state.on[c.key] = true; });
+      state.actions = {
+        bins: { woodsafe: 70, reduce: 30 },
+        gloves: { switch4g: 50, reduce: 20 },
+        pipettes: { biobased: 50, reduce: 0 },
+        tubes: { biobased: 50, reduce: 0 },
+        culture: { biobased: 30, reduce: 0 },
+        hc_gloves: { switch4g: 50, reduce: 20 },
+        hc_bins: { woodsafe: 70, reduce: 30 },
+      };
+      maxStepReached = 1;
+      showStep(1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SOCIAL COUNTER — animates up from a base
+    ═══════════════════════════════════════════════════════════ */
+    function animateSocialCounter() {
+      const el = document.getElementById('social-counter');
+      const target = 1247;
+      const start = 1180;
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(start + (target - start) * eased);
+        el.textContent = val.toLocaleString();
+        if (t < 1) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       DOWNLOAD (stub — generates a simple text summary)
+    ═══════════════════════════════════════════════════════════ */
+    function downloadSummary() {
+      const results = calcResults();
+      const lines = [
+        'PLASTIC CHALLENGE — IMPACT SUMMARY',
+        'Generated by WoodSafe × FrostGreen Tool',
+        '=====================================',
+        '',
+        `Plastic Reduction:  ${results.reductionPct.toFixed(1)}%`,
+        results.costModeled
+          ? `Estimated Cost Change: ${results.costPct.toFixed(1)}%`
+          : 'Estimated Cost Change: not modeled yet for this profile',
+        '',
+        'Category Breakdown:',
+        ...getActiveCategories().map(c => {
+          const d = results.details[c.key];
+          return `  ${c.label.padEnd(28)} Before: ${d.base.toFixed(1)} kg  →  After: ${d.after.toFixed(1)} kg  (−${d.saved.toFixed(1)} kg)`;
+        }),
+        '',
+        `Total:  ${results.totalBase.toFixed(1)} kg  →  ${results.totalAfter.toFixed(1)} kg  saved: ${(results.totalBase - results.totalAfter).toFixed(1)} kg`,
+        '',
+        'Methodology: Normalized 100 kg reference model based on Selin et al. (2025) Uppsala study.',
+        'WoodSafe: ~80% less plastic per bin switched. Data via Plastic_Challenge_Uppsala.xlsx.'
+      ];
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'plastic-challenge-impact.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════════════════════════ */
+    function initProfileToggle() {
+      const buttons = document.querySelectorAll('.profile-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.profile === state.profile) return;
+          state.profile = btn.dataset.profile;
+          buttons.forEach(b => b.classList.toggle('active', b === btn));
+          renderStep1();
+        });
+      });
+    }
+
+    // Step pills (1/2/3) are styled with cursor:pointer but had no click
+    // handler — clicking them silently did nothing. Only steps already
+    // reached (done/active) are clickable, matching the Back/Next flow.
+    let maxStepReached = 1;
+    function initStepperNav() {
+      document.querySelectorAll('.step-item').forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          const target = idx + 1;
+          if (target <= maxStepReached) showStep(target);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      animateSocialCounter();
+      initProfileToggle();
+      initStepperNav();
+      showStep(1);
     });
-  });
-
-  // Update stepper
-  for (let i = 1; i <= 3; i++) {
-    const ind = document.getElementById(`step-indicator-${i}`);
-    ind.classList.remove('active', 'done');
-    if (i < n) ind.classList.add('done');
-    else if (i === n) ind.classList.add('active');
-  }
-
-  // Update nav buttons
-  const btnBack = document.getElementById('btn-back');
-  const btnNext = document.getElementById('btn-next');
-  const btnNextLabel = document.getElementById('btn-next-label');
-
-  btnBack.style.display = n > 1 ? 'block' : 'none';
-
-  if (n === 3) {
-    btnNext.style.display = 'none';
-  } else {
-    btnNext.style.display = 'flex';
-    btnNextLabel.textContent = n === 1 ? 'See Your Actions' : 'See Your Impact';
-  }
-
-  state.step = n;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function goNext() {
-  if (state.step < 3) showStep(state.step + 1);
-}
-
-function goBack() {
-  if (state.step > 1) showStep(state.step - 1);
-}
-
-function restartTool() {
-  // Reset state
-  CATEGORIES.forEach(c => { state.on[c.key] = true; });
-  state.actions = {
-    bins:     { woodsafe: 70 },
-    gloves:   { switch4g: 50 },
-    pipettes: { biobased: 50 },
-    tubes:    { biobased: 50 },
-    culture:  { biobased: 30 },
-  };
-  showStep(1);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   SOCIAL COUNTER — animates up from a base
-═══════════════════════════════════════════════════════════ */
-function animateSocialCounter() {
-  const el = document.getElementById('social-counter');
-  const target = 1247;
-  const start = 1180;
-  const duration = 2000;
-  const startTime = performance.now();
-
-  function step(now) {
-    const t = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    const val = Math.round(start + (target - start) * eased);
-    el.textContent = val.toLocaleString();
-    if (t < 1) requestAnimationFrame(step);
-  }
-
-  requestAnimationFrame(step);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   DOWNLOAD (stub — generates a simple text summary)
-═══════════════════════════════════════════════════════════ */
-function downloadSummary() {
-  const results = calcResults();
-  const lines = [
-    'PLASTIC CHALLENGE — IMPACT SUMMARY',
-    'Generated by WoodSafe × FrostGreen Tool',
-    '=====================================',
-    '',
-    `Plastic Reduction:  ${results.reductionPct.toFixed(1)}%`,
-    `Estimated Cost Change: ${results.costPct.toFixed(1)}%`,
-    '',
-    'Category Breakdown:',
-    ...CATEGORIES.map(c => {
-      const d = results.details[c.key];
-      return `  ${c.label.padEnd(28)} Before: ${d.base.toFixed(1)} kg  →  After: ${d.after.toFixed(1)} kg  (−${d.saved.toFixed(1)} kg)`;
-    }),
-    '',
-    `Total:  ${results.totalBase.toFixed(1)} kg  →  ${results.totalAfter.toFixed(1)} kg  saved: ${(results.totalBase - results.totalAfter).toFixed(1)} kg`,
-    '',
-    'Methodology: Normalized 100 kg reference model based on Selin et al. (2025) Uppsala study.',
-    'WoodSafe Bio80: 80% plastic reduction per bin switched. Data via Plastic_Challenge_Uppsala.xlsx.'
-  ];
-
-  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'plastic-challenge-impact.txt';
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   INIT
-═══════════════════════════════════════════════════════════ */
-document.addEventListener('DOMContentLoaded', () => {
-  animateSocialCounter();
-  showStep(1);
-});
-</script>
+  </script>
 
 </body>
+
 </html>
